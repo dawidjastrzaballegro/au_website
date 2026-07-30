@@ -1,0 +1,110 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Us — Start Your Software Project | Appunite</title>
+<meta name="description" content="Let our experience be your asset. We're here to understand your challenge and prepare a strategic recommendation for you." />
+<link rel="canonical" href="https://www.appunite.com/get-in-touch" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.appunite.com/get-in-touch" />
+<meta property="og:title" content="Contact Us — Start Your Software Project | Appunite" />
+<meta property="og:description" content="Tell us about your project. We'll prepare a strategic recommendation for you." />
+<meta property="og:site_name" content="Appunite" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="/brand/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Appunite",
+      "item": "https://www.appunite.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Get in touch"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "url": "https://www.appunite.com/get-in-touch",
+  "name": "Contact Us — Start Your Software Project | Appunite",
+  "mainEntity": { "@id": "https://www.appunite.com/#organization" }
+}
+</script>
+
+<!--
+  THESIS: on a contact page the form IS the page, so nothing competes with it —
+  the film retreats from the first pixel and the panel leads. Refuses the
+  contact-page template of a decorative map and an office photo.
+  OWN-WORLD: inherits the system in DESIGN.md — black void, Appunite lime accent,
+  UI Tokens type scale, the form on its one panelled surface. Film ambient and
+  already calmed, because this whole page is a place where the visitor types.
+  STORY: someone ready to talk finds the field under their cursor immediately,
+  with the direct email as the escape hatch for those who hate forms.
+  FIRST VIEWPORT: heading and the form side by side, no scroll to reach input.
+  FORM: two columns on desktop — pitch and routes on the left, the form right.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+<!-- @include film -->
+<!-- @include nav -->
+
+<main id="main">
+
+  <section class="act act--close act--contactpage" id="contact">
+    <div class="wrap contact">
+      <div class="contact__pitch">
+        <p class="crumb mono"><a href="/">Appunite</a> <i>/</i> Get in touch</p>
+        <h1 class="h-statement h-statement--hero" data-split>Get in&nbsp;touch.</h1>
+        <p class="lede" data-reveal>
+          Let our experience be your asset. We're here to understand your challenge and prepare
+          a strategic recommendation for you.
+        </p>
+
+        <dl class="facts facts--stack facts--contact" data-reveal>
+          <div><dt>New business</dt><dd class="mono"><a href="mailto:business@appunite.com">business@appunite.com</a></dd></div>
+          <div><dt>Careers</dt><dd class="mono"><a href="mailto:career@appunite.com">career@appunite.com</a></dd></div>
+        </dl>
+
+        <address class="contact__addr mono" data-reveal>
+          Appunite S.A.<br />
+          Droga Dębińska 3A/3<br />
+          61-555 Poznań, Poland
+        </address>
+
+        <p class="caption" data-reveal>
+          Prefer to skip the form? Write to
+          <a href="mailto:business@appunite.com">business@appunite.com</a> directly.
+        </p>
+      </div>
+
+      <!-- @include form -->
+    </div>
+  </section>
+
+  <section class="act act--services" id="services">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Not sure which service you need?</h2>
+      <!-- @include services-index -->
+    </div>
+  </section>
+
+</main>
+
+<!-- @include footer -->
+<!-- @include cookie -->
+<!-- @include dockbar -->
+<!-- @include switch -->
+
+<script type="module" src="/src/main.js"></script>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Placeholder for an author photo">
+  <rect width="200" height="200" fill="#141414"/>
+  <circle cx="100" cy="78" r="30" fill="#2A2A2A"/>
+  <path d="M40 178c0-33 27-52 60-52s60 19 60 52z" fill="#2A2A2A"/>
+  <circle cx="100" cy="100" r="97" fill="none" stroke="#D0FF6D" stroke-opacity=".5" stroke-width="3" stroke-dasharray="10 8"/>
+</svg>

@@ -1,0 +1,28 @@
+<div class="waitcalc" id="waitCalc" data-reveal>
+  <div class="waitcalc__controls">
+    <label class="waitcalc__field">
+      <span class="waitcalc__label mono">Developers you need <b data-out="devs">3</b></span>
+      <input type="range" id="wcDevs" min="1" max="8" step="1" value="3"
+        aria-label="Developers you need" />
+    </label>
+    <label class="waitcalc__field">
+      <span class="waitcalc__label mono">Months spent hiring <b data-out="months">4</b></span>
+      <input type="range" id="wcMonths" min="1" max="12" step="1" value="4"
+        aria-label="Months spent hiring" />
+    </label>
+    <label class="waitcalc__field">
+      <span class="waitcalc__label mono">Value one developer delivers / month <b data-out="value">$20k</b></span>
+      <input type="range" id="wcValue" min="5000" max="60000" step="1000" value="20000"
+        aria-label="Value one developer delivers per month, your estimate" />
+    </label>
+  </div>
+
+  <div class="waitcalc__result">
+    <span class="waitcalc__reslabel mono">The wait costs you</span>
+    <b class="waitcalc__total mono" id="wcTotal">$240,000</b>
+    <span class="waitcalc__sub mono" id="wcSub">$60,000 every month it drags on</span>
+    <a class="btn" href="#contact">Skip the wait — get in touch</a>
+  </div>
+
+  <p class="waitcalc__note">Your numbers, multiplied — the price of standing still. No promises baked in.</p>
+</div>

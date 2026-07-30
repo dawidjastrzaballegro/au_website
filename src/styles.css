@@ -1,0 +1,1954 @@
+/* ==========================================================================
+   Appunite — cinematic homepage
+   Tokens are Appunite's own: Website Color Set (black ramp + Green 500 ★ MAIN).
+   Rules, not cards. One accent. Black is the void the BEAM lights up.
+   ========================================================================== */
+
+:root {
+  /* Appunite black ramp */
+  --w:      #FFFFFF;
+  --g100:   #E9E9E9;
+  --g150:   #D6D6D6;
+  --g300:   #AFAFAF;   /* body text on black — 9:1 */
+  --g400:   #898989;   /* secondary — 6:1 */
+  --g500:   #626262;
+  --g600:   #3B3B3B;
+  --g700:   #2F2F2F;
+  --g800:   #232323;   /* hairline */
+  --g850:   #181818;
+  --g900:   #121212;   /* ★ DS-preferred dark surface */
+  --g950:   #0C0C0C;
+  --k:      #000000;
+
+  /* Appunite Green — 500 is the brand color */
+  --lime:   #D0FF6D;
+  --lime400:#D9FF8A;
+  --lime200:#ECFFC3;
+
+  --font-display: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --pad: clamp(1.25rem, 4vw, 4.5rem);
+  --maxw: 84rem;
+  --rule: 1px solid var(--g800);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Appunite UI Tokens · website type scale ───────────────────────────
+     Transcribed 1:1 from the Brand Typography board. Breakpoints are the
+     design system's own: Mobile 320–479, Mobile L 480–767, Tablet 768–991,
+     Desktop 992+. Percent tracking converted to em (−3% → −0.03em).
+     Declared per breakpoint rather than clamped, so every value is auditable
+     against the board instead of interpolated into something in between. */
+
+  /* Mobile · 320–479 */
+  --t-h1s: 40px; --t-h1s-lh: 1.2; --t-h1s-ls: -0.02em;
+  --t-h1l: 30px; --t-h1l-lh: 1.2; --t-h1l-ls: -0.01em;
+  --t-h2s: 28px; --t-h2s-lh: 1.2; --t-h2s-ls: -0.01em;
+  --t-h2a: 24px; --t-h2a-lh: 1.3; --t-h2a-ls: -0.01em;
+  --t-h3:  18px; --t-h3-lh:  1.4; --t-h3-ls:  0em;
+  --t-p1:  16px; --t-p1-lh:  1.5; --t-p1-ls:  0.01em;
+  --t-p2:  14px; --t-p2-lh:  1.5; --t-p2-ls:  0.01em;
+  --t-p3:  12px; --t-p3-lh:  1.5; --t-p3-ls:  0.02em;
+}
+
+/* Mobile L · 480–767 */
+@media (min-width: 480px) {
+  :root {
+    --t-h1s: 56px; --t-h1s-lh: 1.1; --t-h1s-ls: -0.03em;
+    --t-h1l: 40px; --t-h1l-lh: 1.2; --t-h1l-ls: -0.02em;
+    --t-h2s: 30px; --t-h2s-lh: 1.2; --t-h2s-ls: -0.01em;
+    --t-h2a: 28px; --t-h2a-lh: 1.2; --t-h2a-ls: -0.01em;
+    --t-h3:  20px; --t-h3-lh:  1.4; --t-h3-ls:  0em;
+  }
+}
+
+/* Tablet · 768–991 */
+@media (min-width: 768px) {
+  :root {
+    --t-h1s: 64px; --t-h1s-lh: 1.1; --t-h1s-ls: -0.03em;
+    --t-h1l: 48px; --t-h1l-lh: 1.1; --t-h1l-ls: -0.02em;
+    --t-h2s: 40px; --t-h2s-lh: 1.2; --t-h2s-ls: -0.02em;
+    --t-h2a: 30px; --t-h2a-lh: 1.2; --t-h2a-ls: -0.01em;
+    --t-h3:  24px; --t-h3-lh:  1.3; --t-h3-ls: -0.01em;
+    --t-p1:  18px; --t-p1-lh:  1.4; --t-p1-ls:  0em;
+    --t-p2:  16px; --t-p2-lh:  1.5; --t-p2-ls:  0.01em;
+    --t-p3:  14px; --t-p3-lh:  1.5; --t-p3-ls:  0.01em;
+  }
+}
+
+/* Desktop · 992+ */
+@media (min-width: 992px) {
+  :root {
+    --t-h1s: 72px; --t-h1s-lh: 1.1; --t-h1s-ls: -0.03em;
+    --t-h1l: 56px; --t-h1l-lh: 1.1; --t-h1l-ls: -0.03em;
+    --t-p1:  20px; --t-p1-lh:  1.4; --t-p1-ls:  0em;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  /* `clip`, never `hidden`: hidden on html/body creates a scroll container,
+     which detaches documentElement.scrollTop and silently kills Lenis +
+     ScrollTrigger. `clip` contains stray width without a scrolling box. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--k);
+  color: var(--g300);
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* P2 normal is the document default, per the design system */
+  font-size: var(--t-p2);
+  line-height: var(--t-p2-lh);
+  letter-spacing: var(--t-p2-ls);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--lime); color: var(--k); }
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: fixed; top: -100px; left: var(--pad); z-index: 100;
+  background: var(--lime); color: var(--k); padding: .7rem 1.1rem;
+  font-family: var(--font-mono); font-size: .8rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ── the film ───────────────────────────────────────────────────────────── */
+
+#film {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; display: block; pointer-events: none;
+}
+
+/* Scrim + lens vignette. The copy is left-anchored, so the left side gets a
+   near-solid bed and the film keeps its air on the right. This is what makes
+   the type readable over a live scene — not lowering the film's contrast. */
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--scrim, .88);
+  transition: opacity .7s var(--ease);
+  background:
+    linear-gradient(95deg,
+      rgba(0,0,0,.90) 0%,
+      rgba(0,0,0,.62) 38%,
+      rgba(0,0,0,.20) 66%,
+      rgba(0,0,0,.46) 100%),
+    radial-gradient(125% 95% at 50% 45%, transparent 30%, rgba(0,0,0,.78) 100%);
+}
+/* Over the contact act the film steps back: this is where the visitor has to
+   read labels and type, and a live scene behind input fields is noise. */
+.grain::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0, 0, 0, .26);
+  opacity: 0; transition: opacity .8s var(--ease);
+}
+body.at-form .grain { opacity: .92; }
+body.at-form .grain::after { opacity: 1; }
+
+main { position: relative; z-index: 2; }
+
+.wrap {
+  width: 100%; max-width: var(--maxw);
+  margin-inline: auto; padding-inline: var(--pad);
+}
+
+/* ── motion choreography switch ─────────────────────────────────────────── */
+/* The centred dock nav owns the bottom edge, and it is wide enough to reach the
+   corners on most viewports — so the switch sits ABOVE it, left-aligned, rather
+   than fighting for the same strip at some widths and not others. */
+.fxswitch {
+  position: fixed; left: clamp(1rem, 2vw, 1.5rem);
+  bottom: calc(var(--dock-bottom) + var(--dock-h) + .9rem);
+  z-index: 45; display: flex; align-items: center; gap: .6rem;
+  padding: .4rem .4rem .4rem .8rem; border-radius: 999px;
+  background: rgba(8, 8, 9, .82); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--g800);
+}
+.fxswitch__label {
+  font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--g500);
+}
+.fxswitch__seg { display: flex; background: var(--g900); border-radius: 999px; padding: 2px; }
+.fxswitch__opt {
+  font: inherit; cursor: pointer; border: 0; background: transparent;
+  padding: .35rem .7rem; border-radius: 999px; color: var(--g400);
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.fxswitch__opt[aria-pressed="true"] { background: var(--lime); color: var(--k); }
+.fxswitch__opt:not([aria-pressed="true"]):hover { color: var(--w); }
+
+@media (prefers-reduced-motion: reduce) { .fxswitch { display: none; } }
+@media (max-width: 560px) {
+  .fxswitch__label { display: none; }
+  .fxswitch { padding: .25rem; left: .5rem; gap: 0; }
+  .fxswitch__seg { padding: 2px; }
+  .fxswitch__opt { padding: .3rem .4rem; font-size: .58rem; letter-spacing: 0; }
+}
+
+/* ── cookie consent ─────────────────────────────────────────────────────── */
+
+.cookie {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: rgba(8, 8, 9, .96);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-top: 1px solid var(--g800);
+  transition: transform .5s var(--ease), opacity .5s var(--ease);
+}
+.cookie[hidden] { display: none; }
+.cookie.is-hiding { transform: translateY(100%); opacity: 0; }
+.cookie__inner {
+  display: grid; gap: 1.25rem 2.5rem; align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: clamp(1.1rem, 2vw, 1.6rem);
+}
+.cookie__h {
+  margin: 0 0 .4rem; font-weight: 400; color: var(--g500);
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+}
+.cookie__intro p {
+  margin: 0; color: var(--g300); max-width: 62ch;
+  font-size: var(--t-p3); line-height: 1.6;
+}
+.cookie__intro a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+.cookie__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
+.cookie__actions .btn { --h: 2.7rem; padding-inline: 1.3rem; font-size: .74rem; }
+
+/* manage panel */
+.cookie__manage {
+  grid-column: 1 / -1; display: grid; gap: .75rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  padding-top: 1.25rem; margin-top: .25rem; border-top: var(--rule);
+}
+.cookie__manage[hidden] { display: none; }
+.cookie__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  cursor: pointer;
+}
+.cookie__opt-txt { display: grid; gap: .15rem; }
+.cookie__opt-txt b { color: var(--w); font-weight: 500; font-size: .92rem; }
+.cookie__opt-txt small { color: var(--g500); font-size: var(--t-p3); }
+.cookie__opt input {
+  appearance: none; flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px;
+  background: var(--g800); border: 1px solid var(--g700); position: relative; cursor: pointer;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease);
+}
+.cookie__opt input::after {
+  content: ''; position: absolute; top: 50%; left: 3px; transform: translateY(-50%);
+  width: 1rem; height: 1rem; border-radius: 50%; background: var(--g400);
+  transition: transform .25s var(--ease), background-color .25s var(--ease);
+}
+.cookie__opt input:checked { background: var(--lime); border-color: var(--lime); }
+.cookie__opt input:checked::after { transform: translateY(-50%) translateX(1.05rem); background: var(--k); }
+.cookie__opt input:disabled { opacity: .6; cursor: not-allowed; }
+
+/* footer reopen link */
+.cookie-reopen {
+  background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
+  font-family: var(--font-mono); font-size: .7rem; color: var(--g600);
+  transition: color .3s var(--ease);
+}
+.cookie-reopen:hover { color: var(--lime); }
+
+@media (max-width: 760px) {
+  .cookie__inner { grid-template-columns: 1fr; }
+  .cookie__actions { justify-content: stretch; }
+  .cookie__actions .btn { flex: 1 1 auto; }
+}
+
+/* ── boot curtain ───────────────────────────────────────────────────────── */
+/* Lives here rather than inline per page: the stylesheet is a render-blocking
+   <link>, so it is applied before first paint anyway. */
+
+#boot {
+  position: fixed; inset: 0; z-index: 200; background: var(--k);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: inset(0% 0% 0% 0%);
+  /* Fail-safe. If the module never runs, the curtain still lifts and the page
+     stays usable. JS removes it long before this fires. */
+  animation: bootFailsafe 0s linear 6s forwards;
+}
+@keyframes bootFailsafe { to { opacity: 0; visibility: hidden; } }
+#boot[data-done] { display: none; }
+.boot__inner { display: grid; gap: 1.15rem; width: min(26rem, 72vw); }
+.boot__mark { width: 38px; height: 38px; animation: bootPulse 1.9s ease-in-out infinite; }
+@keyframes bootPulse { 0%, 100% { opacity: .4 } 50% { opacity: 1 } }
+.boot__row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--g400); margin: 0;
+}
+.boot__row b { font-weight: 400; color: var(--lime); font-variant-numeric: tabular-nums; }
+.boot__rail { height: 1px; background: var(--g800); position: relative; overflow: hidden; }
+.boot__rail span { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  #boot { animation-delay: 0s; }
+  .boot__mark { animation: none; }
+}
+
+/* ── navigation ─────────────────────────────────────────────────────────── */
+
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem);
+  padding: 1.1rem var(--pad);
+  transition: background-color .5s var(--ease), border-color .5s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.is-stuck {
+  background: rgba(8, 8, 9, .82);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--g850);
+}
+.nav__brand img { width: clamp(88px, 8vw, 112px); }
+.nav__links { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); margin-left: auto; }
+.nav__links a {
+  font-size: .95rem; color: var(--g300);
+  position: relative; padding-block: .25rem;
+  transition: color .3s var(--ease);
+}
+.nav__links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
+  background: var(--lime);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .4s var(--ease);
+}
+.nav__links a:hover { color: var(--w); }
+.nav__links a:hover::after { transform: scaleX(1); }
+
+/* ── Services mega menu ─────────────────────────────────────────────────── */
+
+.nav__trigger {
+  font: inherit; font-size: .95rem; color: var(--g300);
+  background: none; border: 0; padding: .25rem 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .45rem;
+  position: relative; transition: color .3s var(--ease);
+}
+.nav__trigger::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
+  background: var(--lime); transform: scaleX(0); transform-origin: left center;
+  transition: transform .4s var(--ease);
+}
+.nav__trigger:hover { color: var(--w); }
+.nav__trigger:hover::after, .nav__trigger[aria-expanded='true']::after { transform: scaleX(1); }
+/* An SVG chevron, not a rotated bordered square. A rotated square's optical
+   centre is not its box centre, so aligning one is guesswork; here the path is
+   drawn centred inside its own viewBox and flex centring is then exact. */
+.nav__trigger svg {
+  width: 10px; height: 6px; display: block; flex: none;
+  overflow: visible; transform-origin: 50% 50%;
+  transition: transform .35s var(--ease);
+}
+.nav__trigger svg path {
+  fill: none; stroke: currentColor; stroke-width: 1.3;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.nav__trigger[aria-expanded='true'] { color: var(--w); }
+.nav__trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+.megamenu {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 48;
+  padding-top: 4.4rem;
+  background: rgba(6, 6, 7, .97);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: var(--rule);
+}
+.megamenu[hidden] { display: none; }
+.megamenu__inner {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+.megamenu__h {
+  margin: 0 0 1.1rem; font-weight: 400; color: var(--g500);
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+}
+.megamenu__list { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.megamenu__list--two {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.megamenu__list li { border-bottom: var(--rule); }
+.megamenu__list a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: .8rem 0; color: var(--g150);
+  font-size: var(--t-p1); line-height: 1.3; letter-spacing: -0.01em;
+  transition: color .3s var(--ease);
+}
+.megamenu__list a i {
+  font-style: normal; color: var(--g700);
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.megamenu__list a:hover { color: var(--lime); }
+.megamenu__list a:hover i { color: var(--lime); transform: translateX(5px); }
+
+/* ── buttons & links ────────────────────────────────────────────────────── */
+
+.btn {
+  --h: 3.25rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--h); padding-inline: 1.6rem;
+  background: var(--lime); color: var(--k);
+  font-family: var(--font-mono); font-size: .82rem; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  border-radius: 999px; white-space: nowrap;
+  transition: transform .35s var(--ease), background-color .35s var(--ease);
+}
+.btn:hover { background: var(--lime200); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--sm { --h: 2.5rem; padding-inline: 1.15rem; font-size: .74rem; }
+.btn--lg { --h: 3.9rem; padding-inline: 2.2rem; font-size: .9rem; }
+/* outline variant for secondary / decline actions */
+.btn--ghost {
+  background: transparent; color: var(--g150); border: 1px solid var(--g700);
+}
+.btn--ghost:hover { background: transparent; color: var(--w); border-color: var(--lime); transform: translateY(-2px); }
+
+/* ----------------------------------------------- pinned bottom section navigator
+   A floating pill: brand mark, the current page's sections as individual pills,
+   and the contextual CTA. Populated by main.js from section[id], so one markup
+   serves every page. Sits above the film canvas, below the cookie banner. */
+:root {
+  /* one source of truth so the animation switch can sit clear of the dock */
+  --dock-bottom: clamp(.85rem, 2vw, 1.4rem);
+  --dock-h: 3.6rem;   /* measured height of the pill; keeps the switch clear of it */
+}
+.dock {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: var(--dock-bottom); z-index: 50;
+  display: flex; align-items: center; gap: .5rem;
+  max-width: min(94vw, 60rem);
+  padding: .5rem; border-radius: 18px;
+  background: rgba(10, 10, 11, .82);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--g800);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  overflow: hidden;   /* keeps the progress line inside the rounded corners */
+}
+/* scroll progress, as a hairline along the top edge */
+.dock__progress {
+  position: absolute; top: 0; left: 0; height: 2px; width: 0;
+  background: var(--lime); opacity: .8; pointer-events: none;
+}
+.dock__mark {
+  flex: none; display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 12px;
+  background: var(--g900); border: 1px solid var(--g800);
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.dock__mark:hover { border-color: var(--lime); background: var(--g800); }
+.dock__mark img { display: block; }
+
+/* the pills live in their own scroller so a long page still fits on a phone */
+.dock__scroller {
+  min-width: 0; overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+  background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 2px;
+}
+.dock__scroller::-webkit-scrollbar { display: none; }
+.dock__list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; gap: 2px;
+}
+.dock__list a {
+  display: block; white-space: nowrap;
+  padding: .5rem .8rem; border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono); font-size: .68rem;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--g300);
+  transition: color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.dock__list a:hover { color: var(--w); border-color: var(--g700); }
+.dock__list li.is-on a { color: var(--lime); border-color: var(--g700); background: rgba(208, 255, 109, .07); }
+
+.dock__cta {
+  flex: none; padding: .55rem 1rem; border-radius: 12px;
+  background: var(--lime); color: var(--k);
+  font-family: var(--font-mono); font-size: .68rem;
+  letter-spacing: .06em; text-transform: uppercase; font-weight: 500;
+  transition: background-color .3s var(--ease);
+}
+.dock__cta:hover { background: var(--lime200, #E2FF9B); }
+
+@media (max-width: 560px) {
+  :root { --dock-h: 2.7rem; }
+  .dock { gap: .35rem; padding: .35rem; border-radius: 14px; max-width: 96vw; }
+  .dock__mark { width: 2rem; height: 2rem; border-radius: 10px; }
+  .dock__list a { padding: .45rem .6rem; font-size: .62rem; letter-spacing: .02em; }
+  .dock__cta { padding: .45rem .7rem; font-size: .62rem; letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock__list a, .dock__cta, .dock__mark { transition: none; }
+}
+
+/* ------------------------------------------------ cinematic page transitions */
+.pageveil {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--k); opacity: 0; display: none; pointer-events: none;
+}
+
+/* ------------------------------------------------------ custom cursor + magnet */
+@media (hover: hover) and (pointer: fine) {
+  /* `body` in the selector lifts specificity above the many per-component
+     `cursor: pointer` rules further down this sheet — they tie with a bare
+     `html.has-cursor *` and win on order, which left a native arrow showing
+     next to the custom cursor. */
+  html.has-cursor body, html.has-cursor body * { cursor: none; }
+  /* Only real text-entry fields get the I-beam back. Checkboxes, radios, file
+     and button-ish inputs are click targets, so they keep the custom cursor. */
+  html.has-cursor body input:not([type="range"], [type="checkbox"], [type="radio"],
+    [type="file"], [type="submit"], [type="button"], [type="reset"], [type="color"]),
+  html.has-cursor body textarea,
+  html.has-cursor body [contenteditable="true"] { cursor: text; }
+}
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
+  border-radius: 50%; will-change: transform;
+}
+.cursor-dot { width: 6px; height: 6px; background: var(--lime); }
+.cursor-ring {
+  width: 32px; height: 32px; border: 1.5px solid rgba(208, 255, 109, .65);
+  transition: width .25s var(--ease), height .25s var(--ease),
+              background-color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.cursor-ring.is-hot {
+  width: 52px; height: 52px; background: rgba(208, 255, 109, .09); border-color: var(--lime);
+}
+.cursor-dot.cursor-hide, .cursor-ring.cursor-hide { opacity: 0; }
+
+/* magnetic elements ease back to rest; the follow itself stays snappy */
+.is-magnetic { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+
+/* small extra micro: the inline link arrow nudges on hover */
+.link i, .link--inline i { transition: transform .3s var(--ease); }
+.link:hover i, .link--inline:hover i { transform: translateX(4px); }
+
+/* ------------------------------------------------- "what the wait costs" calc */
+.waitcalc {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  border: 1px solid var(--g800); border-radius: 14px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background:
+    radial-gradient(120% 130% at 85% 20%, rgba(208, 255, 109, .05), transparent 60%),
+    var(--g900);
+}
+.waitcalc__controls { display: flex; flex-direction: column; gap: 1.6rem; }
+.waitcalc__field { display: flex; flex-direction: column; gap: .7rem; }
+.waitcalc__label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g400);
+}
+.waitcalc__label b { color: var(--lime); font-weight: 500; font-size: .95rem; letter-spacing: .04em; }
+
+.waitcalc input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px;
+  background: linear-gradient(to right, var(--lime) 0 var(--fill, 40%), var(--g800) var(--fill, 40%) 100%);
+  cursor: pointer; outline: none;
+}
+.waitcalc input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--lime); border: 3px solid var(--g900); box-shadow: 0 0 12px rgba(208, 255, 109, .5);
+}
+.waitcalc input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border: 3px solid var(--g900); border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 12px rgba(208, 255, 109, .5);
+}
+.waitcalc input[type="range"]:focus-visible { box-shadow: 0 0 0 2px var(--lime); }
+
+.waitcalc__result { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.waitcalc__reslabel { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g500); }
+.waitcalc__total {
+  color: var(--lime); font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; font-weight: 500;
+  letter-spacing: -.01em;
+}
+.waitcalc__sub { font-size: .78rem; color: var(--g400); margin-bottom: 1rem; }
+.waitcalc__note {
+  grid-column: 1 / -1; font-size: .72rem; color: var(--g500); margin: 0; line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .waitcalc { grid-template-columns: 1fr; gap: 2rem; }
+  .waitcalc__result { align-items: flex-start; }
+}
+
+/* ---------------------------------------------- interactive supervision demo */
+.beam {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border: 1px solid var(--g800);
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 50% 18%, rgba(208, 255, 109, .05), transparent 62%),
+    var(--g900);
+}
+.beam__canvas {
+  display: block; width: 100%;
+  height: clamp(320px, 46vw, 460px);
+  cursor: pointer; touch-action: manipulation;
+}
+.beam__hud {
+  position: absolute; inset: 0 0 auto 0;
+  display: flex; gap: 1.6rem; padding: 1rem 1.25rem;
+  font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--g500);
+  pointer-events: none;
+}
+.beam__stat b { color: var(--w); font-weight: 500; }
+.beam__stat--up b { color: var(--lime); }
+.beam__controls {
+  position: absolute; inset: auto 0 0 0;
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+}
+.beam__controls .btn { --h: 2.6rem; padding-inline: 1.1rem; font-size: .72rem; }
+.beam__hint { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g500); }
+@media (max-width: 560px) {
+  .beam__hud { gap: 1rem; padding: .8rem; font-size: .58rem; }
+  .beam__controls { padding: .8rem; gap: .5rem; }
+  .beam__hint { flex-basis: 100%; }
+}
+
+.link {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono); font-size: .82rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--g400);
+  transition: color .3s var(--ease);
+}
+.link i { font-style: normal; transition: transform .35s var(--ease); }
+.link:hover { color: var(--lime); }
+.link:hover i { transform: translateX(5px); }
+
+/* Action row. The primary and the secondary need real air between them, or the
+   link reads as part of the button rather than as its own choice. */
+.row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.mono {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+/* ── type scale ─────────────────────────────────────────────────────────── */
+
+/* H1 short hero */
+.h-display {
+  font-size: var(--t-h1s); line-height: var(--t-h1s-lh); letter-spacing: var(--t-h1s-ls);
+  font-weight: 500; color: var(--w); margin: 0 0 2rem;
+  text-wrap: balance; max-width: 22ch;
+}
+.h-display--close { max-width: 18ch; }
+
+/* Documented extension, NOT a design-system value. The pinned reference opens
+   on cinematic display type, which sits above the board's 72px ceiling. Kept as
+   an opt-in modifier so removing one class returns the page to strict DS. */
+.h-display--cinematic {
+  font-size: clamp(var(--t-h1s), 8.4vw, 120px);
+  line-height: 1; letter-spacing: -0.032em;
+}
+
+/* H1 long hero */
+.h-statement {
+  font-size: var(--t-h1l); line-height: var(--t-h1l-lh); letter-spacing: var(--t-h1l-ls);
+  font-weight: 500; color: var(--w); margin: 0 0 1.75rem;
+  max-width: 30ch; text-wrap: balance;
+}
+.h-statement em { font-style: normal; color: var(--g500); }
+
+/* H2 section */
+.h-section {
+  font-size: var(--t-h2s); line-height: var(--t-h2s-lh); letter-spacing: var(--t-h2s-ls);
+  font-weight: 500; color: var(--w); margin: 0 0 3.5rem;
+  max-width: 26ch; text-wrap: balance;
+}
+
+/* H2 article */
+.h-article {
+  font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls);
+  font-weight: 500; color: var(--w); margin: 0 0 1.25rem; max-width: 32ch;
+}
+
+/* H3 small title */
+.h-small {
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+  font-weight: 500; color: var(--w); margin: 0;
+}
+
+/* P1 big */
+.lede {
+  font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
+  color: var(--g300); max-width: 46ch; margin: 0 0 2.5rem;
+}
+/* P2 normal */
+.body {
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+  max-width: 68ch; color: var(--g400); margin: 0;
+}
+/* P3 small */
+.caption {
+  font-size: var(--t-p3); line-height: var(--t-p3-lh); letter-spacing: var(--t-p3-ls);
+  color: var(--g500); margin: 0;
+}
+
+/* headline word split */
+.h-display .word, .h-statement .word, .h-section .word {
+  display: inline-block; will-change: transform;
+}
+
+/* "months" → "weeks" */
+.strike { position: relative; color: var(--g600); white-space: nowrap; }
+.strike::after {
+  content: ''; position: absolute; left: -.02em; right: -.02em; top: 54%;
+  height: max(2px, .045em); background: var(--lime);
+  /* defaults to struck: if motion never runs, the sentence still reads right */
+  transform: scaleX(var(--s, 1)); transform-origin: left center;
+}
+.ignite { font-style: normal; color: var(--lime); }
+
+/* ── acts ───────────────────────────────────────────────────────────────── */
+
+.act { position: relative; padding-block: clamp(7rem, 16vh, 13rem); }
+.act--hero {
+  min-height: 100svh; display: flex; flex-direction: column;
+  justify-content: center; padding-top: 8rem;
+}
+.act--statement { padding-block: clamp(6rem, 14vh, 11rem); }
+
+.scrollcue {
+  position: absolute; bottom: 2rem; left: var(--pad);
+  font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--g500); margin: 0;
+}
+.scrollcue::after {
+  content: ''; display: block; width: 1px; height: 2.2rem;
+  background: linear-gradient(var(--g500), transparent);
+  margin-top: .6rem;
+}
+
+/* hero facts — measurement, hence mono */
+.facts {
+  display: flex; flex-wrap: wrap; gap: 0; margin: 4rem 0 0;
+  border-top: var(--rule);
+}
+.facts > div {
+  flex: 1 1 12rem; padding: 1.25rem 1.5rem 0 0;
+  border-right: var(--rule);
+}
+.facts > div:last-child { border-right: 0; }
+.facts > div:not(:first-child) { padding-left: 1.5rem; }
+.facts dt {
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--g500); margin-bottom: .5rem;
+}
+.facts dd {
+  margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  color: var(--w); font-weight: 500;
+}
+
+/* ── ACT II · the stall ─────────────────────────────────────────────────── */
+
+.stalls { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.stalls li {
+  display: grid; grid-template-columns: minmax(6.5rem, 9rem) 1fr;
+  gap: clamp(1rem, 4vw, 3.5rem); align-items: baseline;
+  padding: clamp(1.4rem, 2.4vw, 2.1rem) 0;
+  border-bottom: var(--rule);
+  transition: background-color .6s var(--ease);
+}
+.stalls li > span {
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--g600); transition: color .5s var(--ease);
+}
+.stalls li > p {
+  margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+  line-height: 1.42; color: var(--g500);
+  transition: color .5s var(--ease); max-width: 44ch;
+}
+.stalls li.is-lit > span { color: var(--lime); }
+.stalls li.is-lit > p { color: var(--g150); }
+
+/* ── ACT III · the tree ─────────────────────────────────────────────────── */
+
+.gets { border-top: var(--rule); }
+.gets article {
+  display: grid; grid-template-columns: 1fr 1.15fr;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(2rem, 4vw, 3.4rem) 0;
+  border-bottom: var(--rule);
+  position: relative; isolation: isolate;
+}
+/* cursor-tracked wash — bounded, follows the pointer, no static halo */
+.gets article::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0;
+  background: radial-gradient(22rem 14rem at var(--mx, 50%) var(--my, 50%),
+              rgba(208, 255, 109, .075), transparent 70%);
+  transition: opacity .5s var(--ease);
+}
+.gets article:hover::before { opacity: 1; }
+/* H3 small title */
+.gets h3 {
+  margin: 0; max-width: 20ch; font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+}
+/* P2 normal */
+.gets p {
+  margin: 0; color: var(--g400); max-width: 52ch;
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+.gets b { color: var(--lime); font-weight: 500; }
+
+/* ── ACT IV · scale ─────────────────────────────────────────────────────── */
+
+.kpis {
+  --gutter: clamp(1.75rem, 3.5vw, 3rem);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  border-top: var(--rule); margin-bottom: 3.5rem;
+}
+.kpis > div {
+  position: relative;
+  padding-block: clamp(1.5rem, 2.5vw, 2.4rem);
+  border-bottom: var(--rule);
+}
+/* The rule sits in the middle of the gutter rather than on a cell edge, so both
+   neighbours get equal air. A border-right plus one-sided padding is what left
+   these numbers touching the line on one side and floating on the other. */
+.kpis > div::after {
+  content: ''; position: absolute; top: 0; bottom: 0;
+  right: calc(var(--gutter) / -2); width: 1px; background: var(--g800);
+}
+.kpis > div:last-child::after { content: none; }
+.kpis b {
+  display: block; font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 400; line-height: 1; letter-spacing: -0.03em;
+  color: var(--lime); margin-bottom: .75rem;
+}
+.kpis span {
+  display: block; font-size: .9rem; color: var(--g500); max-width: 22ch;
+}
+
+/* ── capabilities marquee — the one committed colour field ──────────────── */
+
+.marquee {
+  background: var(--lime); color: var(--k);
+  padding-block: clamp(.9rem, 1.6vw, 1.35rem);
+  overflow: hidden; position: relative;
+}
+.marquee__track {
+  display: flex; gap: 3.5rem; width: max-content;
+  will-change: transform;
+}
+.marquee__track span {
+  font-family: var(--font-mono); font-size: clamp(.85rem, 1.3vw, 1.05rem);
+  font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 3.5rem;
+}
+.marquee__track span::after {
+  content: ''; width: 5px; height: 5px; background: var(--k);
+  border-radius: 50%; flex: none;
+}
+
+/* ── ACT V · voices ─────────────────────────────────────────────────────── */
+
+.voices {
+  --gutter: clamp(1.75rem, 3.5vw, 3rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  border-top: var(--rule);
+}
+.voices figure {
+  position: relative; margin: 0;
+  padding-block: clamp(1.75rem, 2.6vw, 2.6rem);
+  border-bottom: var(--rule);
+  display: flex; flex-direction: column; gap: 1.75rem;
+}
+.voices figure::after {
+  content: ''; position: absolute; top: 0; bottom: 0;
+  right: calc(var(--gutter) / -2); width: 1px; background: var(--g800);
+}
+.voices figure:last-child::after { content: none; }
+.voices blockquote {
+  margin: 0; color: var(--g300); flex: 1;
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+/* Testimonials earn their own signature: an oversized lime quote mark instead of
+   a character lost in the text, plus a lime rule that draws itself under each
+   quote as it enters. Both start from a visible resting state, so a page without
+   JS (or with reduced motion) still shows the finished thing. */
+.voices blockquote::before {
+  content: '“'; display: block; color: var(--lime);
+  font-size: clamp(3rem, 5.5vw, 4.4rem); line-height: .62;
+  margin-bottom: .55rem;
+  transform-origin: left top;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.voices figure::before {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+  background: var(--lime); opacity: .5; transform-origin: left;
+  transition: transform .9s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* armed only when JS is alive to un-arm it (html.js-anim), so the mark can
+     never be stranded invisible */
+  html.js-anim .voices blockquote::before { opacity: 0; transform: translateY(12px) scale(.82); }
+  html.js-anim .voices figure::before { transform: scaleX(0); }
+  html.js-anim .voices figure.is-lit blockquote::before { opacity: 1; transform: none; }
+  html.js-anim .voices figure.is-lit::before { transform: scaleX(1); }
+}
+.voices figcaption {
+  font-size: .95rem; color: var(--w); font-weight: 500;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.voices figcaption span {
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 400;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--g500);
+}
+
+/* ── close ──────────────────────────────────────────────────────────────── */
+
+.act--close { padding-block: clamp(9rem, 22vh, 16rem); }
+
+/* ── footer ─────────────────────────────────────────────────────────────── */
+
+/* The footer sits outside <main> (so it is a real `contentinfo` landmark), which
+   also takes it out of main's stacking context. The film canvas is
+   position:fixed with z-index:0, and a positioned element paints above static
+   in-flow content — so without its own stacking context the footer gets covered
+   by the canvas. Match main's layer. */
+.foot {
+  position: relative; z-index: 2;
+  border-top: var(--rule); padding-top: clamp(3rem, 6vw, 5rem);
+}
+.foot__grid {
+  display: grid; gap: 2.5rem clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  align-items: start;
+}
+.foot__brand { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.foot__brand img { width: 128px; }
+.foot__brand p {
+  margin: 0; font-size: .7rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--g600);
+}
+.foot__social {
+  display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 0; padding: 0; list-style: none;
+}
+.foot__social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border: var(--rule); border-radius: 999px;
+  color: var(--g400);
+  transition: color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+}
+.foot__social svg { width: 20px; height: 20px; display: block; }
+.foot__social a:hover { color: var(--lime); border-color: var(--g600); transform: translateY(-2px); }
+.foot__h {
+  font-size: .68rem; font-weight: 400; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--g600);
+  margin: 0 0 1.1rem;
+}
+.foot address {
+  font-style: normal; font-size: .78rem; line-height: 1.85; color: var(--g500);
+}
+.foot nav { display: flex; flex-direction: column; gap: .55rem; }
+.foot nav a { font-size: .92rem; color: var(--g300); transition: color .3s var(--ease); }
+.foot nav a:hover { color: var(--lime); }
+.foot__legalbar {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: 1.5rem; border-top: var(--rule);
+}
+.foot__legalbar p, .foot__legalbar a { font-size: .7rem; color: var(--g600); margin: 0; }
+.foot__legal-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.foot__legalbar a { transition: color .3s var(--ease); }
+.foot__legalbar a:hover { color: var(--lime); }
+
+/* ══ subpage components ═══════════════════════════════════════════════════ */
+
+.act--pagehero {
+  min-height: 74svh; display: flex; flex-direction: column;
+  justify-content: center; padding-top: 9rem;
+}
+
+/* Subpage/article heroes fade up gently on load. Done in CSS (not GSAP) so the
+   start state is applied before first paint — no visible snap or "jump" the way
+   an immediateRender from()-tween produced. Always resolves to visible, so it
+   can't strand content if scripting is off. */
+@keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.act--pagehero [data-split], .act--pagehero [data-reveal],
+.article__head [data-split], .article__head [data-reveal] {
+  animation: heroIn .8s var(--ease) both;
+}
+.act--pagehero [data-reveal], .article__head [data-reveal] { animation-delay: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .act--pagehero [data-split], .act--pagehero [data-reveal],
+  .article__head [data-split], .article__head [data-reveal] { animation: none; }
+}
+
+.crumb {
+  display: flex; gap: .6rem; margin: 0 0 1.5rem;
+  font-size: var(--t-p3); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--g500);
+}
+.crumb a { color: var(--g400); transition: color .3s var(--ease); }
+.crumb a:hover { color: var(--lime); }
+.crumb i { font-style: normal; color: var(--g700); }
+
+.h-statement--hero { max-width: 24ch; }
+
+/* A closing assertion in a page hero must not crowd the CTA above it. Set it off
+   with a rule and real space, and quiet it (regular weight, secondary tint) so
+   it reads as a considered aside — not a second heading jammed under the buttons. */
+.act--pagehero .prose__kicker {
+  margin-top: clamp(2.25rem, 4.5vw, 3.25rem) !important;
+  padding-top: 1.6rem;
+  border-top: var(--rule);
+  max-width: 46ch;
+  color: var(--g300);
+  font-weight: 400;
+}
+
+/* ── trusted-by logo wall ───────────────────────────────────────────────── */
+/* The logos ship in their brand colours on a light ground; on black they read
+   as one quiet monochrome set. brightness(0) flattens every logo — vector,
+   raster, dark or bright — to a black silhouette, invert(1) turns that white,
+   so the whole wall is uniform and no #121212 mark disappears. */
+
+/* Centred flex, not a rigid grid: 22 logos never divide evenly into a column
+   count, and a bordered grid leaves broken empty cells in the last row. Here
+   the final row simply centres. One rule under the heading keeps the ruled feel. */
+.trusted__wall {
+  list-style: none; margin: 0; padding: clamp(2rem, 4vw, 3rem) 0 0;
+  border-top: var(--rule);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(2rem, 4.5vw, 4rem) clamp(2.5rem, 5vw, 5rem);
+}
+.trusted__wall li { display: flex; align-items: center; }
+.trusted__wall img {
+  width: auto; height: clamp(22px, 2.4vw, 30px); max-width: 100%;
+  /* flatten every logo — vector, raster, dark or bright — to one white silhouette */
+  filter: brightness(0) invert(1);
+  opacity: .5;
+  transition: opacity .35s var(--ease);
+}
+.trusted__wall li:hover img { opacity: 1; }
+
+/* A few client logos ship only as a white wordmark on a solid colour tile — a
+   raster with no transparent form. Inverting one makes a white box, so a badge
+   keeps its own colours instead of joining the monochrome set. Swap for a
+   transparent-background wordmark to fold it in. */
+.trusted__wall li.is-badge img { filter: none; opacity: .8; border-radius: 3px; }
+.trusted__wall li.is-badge:hover img { opacity: 1; }
+
+/* ── case study index ───────────────────────────────────────────────────── */
+/* A scannable index, not a card grid: no case study imagery has been supplied,
+   and inventing hero art would fake the one thing a reader wants to judge. */
+
+.cases { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.cases li { border-bottom: var(--rule); }
+.cases a {
+  display: grid; align-items: center;
+  grid-template-columns: auto minmax(7rem, 12rem) 1fr minmax(7rem, 10rem) auto;
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: clamp(1.1rem, 2.2vw, 1.7rem) 0;
+}
+.cases__name {
+  font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+  transition: color .3s var(--ease);
+}
+.cases__what {
+  color: var(--g500);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+/* Case-study signature: a lime sector chip — client work reads as a tagged
+   portfolio, distinct from the blog's plain author byline. */
+.cases__tag {
+  justify-self: end; align-self: center;
+  padding: .35rem .8rem; border: 1px solid var(--g700); border-radius: 999px;
+  font-size: var(--t-p3); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lime); white-space: nowrap;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.cases a i {
+  font-style: normal; color: var(--g700);
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.cases a:hover .cases__name { color: var(--lime); }
+.cases a:hover .cases__tag { border-color: var(--lime); background: rgba(208, 255, 109, .08); }
+.cases a:hover i { color: var(--lime); transform: translateX(6px); }
+
+/* continuation CTA — its own line under the paragraph, not glued to the text.
+   Carries the accent and sits at readable body size, not the dim mono-label
+   grey of the base .link. */
+.link--inline {
+  display: flex; width: fit-content; margin: 1.1rem 0 0;
+  color: var(--lime); text-transform: none; letter-spacing: 0;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 500;
+}
+.link--inline i { color: var(--lime); }
+.link--inline:hover { color: var(--lime200); }
+.link--inline:hover i { color: var(--lime200); }
+
+/* ── blog: category filters ─────────────────────────────────────────────── */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.chip {
+  font: inherit; cursor: pointer;
+  padding: .5rem 1rem; border: 1px solid var(--g700); border-radius: 999px;
+  background: transparent; color: var(--g400);
+  font-family: var(--font-mono); font-size: var(--t-p3); letter-spacing: .08em; text-transform: uppercase;
+  transition: color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.chip:hover { color: var(--w); border-color: var(--g500); }
+.chip.is-active {
+  color: var(--k); background: var(--lime); border-color: var(--lime);
+}
+.posts li[hidden] { display: none; }
+
+/* ── blog: article (reading template) ───────────────────────────────────── */
+/* The canonical article body lives in the CMS; this is the new-design landing
+   for each post — real header, then a clear route to the full piece. */
+.article__head { padding-top: clamp(8rem, 12vh, 11rem); }
+.article__wrap { max-width: 46rem; }         /* generous reading column */
+.article__cat {
+  display: inline-block; margin-bottom: 1.5rem;
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase; color: var(--lime);
+}
+.article__title {
+  font-size: var(--t-h1l); line-height: var(--t-h1l-lh); letter-spacing: var(--t-h1l-ls);
+  font-weight: 500; color: var(--w); margin: 0 0 1.75rem; text-wrap: balance;
+}
+.article__byline {
+  /* centred, not baseline: the byline now leads with the author's avatar */
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem); border-bottom: var(--rule);
+  font-size: var(--t-p3); letter-spacing: .08em; text-transform: uppercase; color: var(--g500);
+}
+.article__byline b { color: var(--g150); font-weight: 500; }
+.article__lead {
+  font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
+  color: var(--g300); max-width: 60ch; margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+/* body prose, for when the CMS fills it in */
+.article__body { max-width: 68ch; margin-top: 2rem; display: grid; gap: 1.5rem; }
+.article__body p { margin: 0; color: var(--g300); font-size: var(--t-p1); line-height: var(--t-p1-lh); }
+.article__body h2 { margin: 1.5rem 0 0; font-weight: 500; color: var(--w); font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls); }
+.article__cta {
+  display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.article__note { margin: 1.25rem 0 0; color: var(--g600); }
+
+/* ── case study (template) ──────────────────────────────────────────────── */
+.cs__meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0; padding-top: clamp(1.75rem, 3vw, 2.25rem);
+  border-top: var(--rule);
+}
+.cs__meta dt {
+  font-family: var(--font-mono); font-size: var(--t-p3); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--g500); margin-bottom: .5rem;
+}
+.cs__meta dd { margin: 0; color: var(--w); font-size: var(--t-p1); font-weight: 500; }
+.cs__quote {
+  position: relative;
+  margin: 0; padding: clamp(2rem, 4vw, 3rem) 0; border-block: var(--rule);
+}
+/* same testimonial signature as .voices — oversized mark + a rule that draws in */
+.cs__quote::before {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+  background: var(--lime); opacity: .5; transform-origin: left;
+  transition: transform .9s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim .cs__quote::before { transform: scaleX(0); }
+  html.js-anim .cs__quote.is-lit::before { transform: scaleX(1); }
+}
+.cs__quote blockquote {
+  margin: 0 0 1.25rem; color: var(--w);
+  font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls);
+  font-weight: 500; max-width: 30ch;
+}
+.cs__quote blockquote::before {
+  content: '“'; display: block; color: var(--lime);
+  font-size: clamp(3.4rem, 6vw, 5rem); line-height: .6; margin-bottom: .5rem;
+  transform-origin: left top;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim .cs__quote blockquote::before { opacity: 0; transform: translateY(12px) scale(.82); }
+  html.js-anim .cs__quote.is-lit blockquote::before { opacity: 1; transform: none; }
+}
+.cs__quote figcaption {
+  font-family: var(--font-mono); font-size: var(--t-p3); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--g500);
+}
+
+/* ── media: figures, device mockups, galleries ───────────────────────────
+   The device frames are drawn in CSS, so dropping a raw screenshot into the
+   <img> immediately reads as a product mockup — no pre-composited artwork
+   needed, and the frame stays crisp at any resolution. */
+.figure { margin: clamp(2rem, 4vw, 3rem) 0; }
+.figure img, .figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption {
+  margin-top: .9rem; color: var(--g500);
+  font-family: var(--font-mono); font-size: var(--t-p3); letter-spacing: .06em;
+}
+/* a cover sits flush with the copy column but breathes wider on big screens */
+.figure--cover { margin-block: clamp(2rem, 4vw, 3.5rem); }
+
+.mockup { position: relative; border-radius: 14px; background: var(--g900); border: 1px solid var(--g800); overflow: hidden; }
+.mockup img { display: block; width: 100%; height: auto; }
+
+/* browser chrome */
+.mockup--browser { padding-top: 34px; }
+.mockup--browser::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 34px;
+  background: var(--g800); border-bottom: 1px solid #2b2b2b;
+}
+.mockup--browser::after {
+  content: ''; position: absolute; top: 13px; left: 14px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #3a3a3a;
+  box-shadow: 14px 0 0 #3a3a3a, 28px 0 0 #3a3a3a;
+}
+
+/* phone: thick bezel + notch */
+.mockup--phone {
+  border-radius: 30px; border: 8px solid #1b1b1c; background: #1b1b1c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+}
+.mockup--phone img { border-radius: 22px; }
+.mockup--phone::after {
+  content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  width: 34%; height: 16px; border-radius: 0 0 12px 12px; background: #1b1b1c; z-index: 2;
+}
+
+/* desktop shot with a phone overlapping it — the classic "our work" composition */
+.showcase { position: relative; margin: clamp(2.5rem, 5vw, 4rem) 0; }
+.showcase__desk { width: 100%; }
+.showcase__phone {
+  position: absolute; right: 2%; bottom: -8%; width: 20%; min-width: 108px;
+}
+@media (max-width: 720px) {
+  /* stacked: an overlapping phone at this width just covers the screenshot */
+  .showcase__phone { position: static; width: 46%; margin: 1.25rem 0 0 auto; }
+}
+
+.gallery {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem); margin: clamp(2rem, 4vw, 3rem) 0;
+}
+.gallery figure { margin: 0; }
+
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  border: 1px solid var(--g700); background: var(--g900);
+}
+
+/* ── case study: scroll story with a sticky chapter spine ───────────────── */
+.csx {
+  display: grid; grid-template-columns: 190px minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: start;
+}
+.csx__spine { position: sticky; top: 9rem; }
+.csx__spine ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.15rem; }
+.csx__spine li {
+  display: flex; align-items: baseline; gap: .7rem; cursor: pointer;
+  font-size: .82rem; letter-spacing: .03em; color: var(--g500);
+  transition: color .35s var(--ease);
+}
+.csx__spine li i {
+  font-style: normal; font-size: .62rem; letter-spacing: .12em; color: var(--g700);
+  transition: color .35s var(--ease);
+}
+.csx__spine li.is-active { color: var(--w); }
+.csx__spine li.is-active i { color: var(--lime); }
+
+.csx__flow { max-width: 64ch; }
+.csx__step { padding: clamp(2.5rem, 7vw, 5.5rem) 0; border-top: var(--rule); }
+.csx__step:first-child { padding-top: 0; border-top: 0; }
+.csx__kicker {
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--lime); margin: 0 0 1.25rem;
+}
+.cs-was { color: var(--g500); }
+
+.csx__moves { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.csx__moves li { padding: 1.5rem 0; border-top: 1px solid var(--g800); }
+.csx__moves li:first-child { border-top: 0; padding-top: .5rem; }
+.csx__moves h3 { margin: 0 0 .5rem; color: var(--w); font-size: var(--t-p1); font-weight: 500; }
+.csx__moves p { margin: 0; color: var(--g300); font-size: var(--t-p2); line-height: var(--t-p2-lh); }
+
+.kpis--cs { margin-top: 2rem; }
+.kpis--cs b { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+
+@media (max-width: 900px) {
+  .csx { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .csx__spine { display: none; }
+}
+
+/* ── about: engineering credibility ─────────────────────────────────────── */
+.cred { margin-top: clamp(2rem, 4vw, 3rem); }
+.cred__lead {
+  margin: 0 0 1.25rem; color: var(--w); font-weight: 500; max-width: 22ch;
+  font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls);
+}
+.cred__lead em { color: var(--lime); font-style: normal; }
+.cred__sub {
+  display: block; margin-top: .5rem; color: var(--g500);
+  font-size: var(--t-p3); letter-spacing: .14em; text-transform: uppercase; font-weight: 400;
+}
+.cred__body { max-width: 56ch; color: var(--g300); }
+.cred__body b { color: var(--w); font-weight: 500; }
+
+.oss {
+  list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1px; background: var(--g800); border: 1px solid var(--g800);
+  border-radius: 12px; overflow: hidden;
+}
+.oss li { background: var(--g900); }
+.oss a {
+  display: flex; flex-direction: column; gap: .6rem; height: 100%;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  transition: background-color .3s var(--ease);
+}
+.oss a:hover { background: var(--g800); }
+.oss__name { color: var(--lime); font-size: var(--t-p1); }
+.oss__desc { flex: 1; color: var(--g300); font-size: var(--t-p2); line-height: var(--t-p2-lh); }
+.oss__meta { color: var(--g500); font-size: var(--t-p3); letter-spacing: .1em; text-transform: uppercase; }
+.oss__lead { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; color: var(--g500); font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase; }
+
+/* team roster as a slider (About Us) — mock data; compact cards */
+.slide.slide--team {
+  flex: 0 0 clamp(9.5rem, 24%, 12rem);
+  padding: clamp(1.1rem, 2vw, 1.5rem); gap: .5rem;
+}
+.slide--team .team__gh { justify-self: start; }   /* underline hugs the text, not the card */
+.team__av {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--lime); background: rgba(208, 255, 109, .08);
+  color: var(--lime); font-family: var(--font-mono); font-size: .82rem; letter-spacing: .02em;
+  margin-bottom: .3rem;
+}
+.team__name { color: var(--w); font-weight: 500; font-size: var(--t-p2); }
+.team__role { color: var(--lime); font-size: var(--t-p3); letter-spacing: .06em; text-transform: uppercase; }
+.team__note { color: var(--g400); font-size: var(--t-p3); line-height: 1.5; }
+.team__note b { color: var(--g300); font-weight: 500; }
+.team__gh {
+  color: var(--g300); border-bottom: 1px solid var(--g700);
+  font-size: .72rem; letter-spacing: .04em;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.team__gh:hover { color: var(--lime); border-color: var(--lime); }
+
+/* ── blog: reading index ────────────────────────────────────────────────── */
+/* Author + title, no thumbnails — the writing sells itself. */
+.posts { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.posts li { border-bottom: var(--rule); }
+.posts a {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.2rem, 2.4vw, 1.9rem) 0;
+}
+.posts__body { display: grid; gap: .55rem; flex: 1; }
+/* Thumbnails sit inside the ruled row rather than turning the index into a card
+   grid — the writing still leads, the image is a cue, not the headline. */
+.thumb {
+  flex: none; width: clamp(84px, 12vw, 132px); aspect-ratio: 16 / 9;
+  border-radius: 8px; border: 1px solid var(--g800); background: var(--g900);
+  overflow: hidden;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.posts a:hover .thumb, .cases a:hover .thumb { border-color: var(--g600); }
+/* Blog signature: a quiet author byline — no chip. Neutral tone keeps lime
+   reserved for case-study chips, so the two indexes never read alike. */
+.posts__meta {
+  font-size: var(--t-p3); letter-spacing: .1em; text-transform: uppercase; color: var(--g400);
+}
+.posts__title {
+  font-weight: 500; color: var(--w); max-width: 40ch;
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+  transition: color .3s var(--ease);
+}
+.posts a i {
+  font-style: normal; color: var(--g700); flex: none;
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.posts a:hover .posts__title { color: var(--lime); }
+.posts a:hover i { color: var(--lime); transform: translateX(6px); }
+
+/* ── service: related work & open source ────────────────────────────────── */
+/* Production splits this into two CMS sliders ("Clients that we supported" and
+   "Our contribution to the community"); rebuilt here as one ruled, tagged index. */
+.worklist { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.worklist li { border-bottom: var(--rule); }
+.worklist a {
+  display: grid; align-items: baseline;
+  grid-template-columns: 1fr minmax(6rem, 9rem) 1.5rem;
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: clamp(1rem, 2vw, 1.5rem) 0;
+}
+.worklist__name {
+  font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+  transition: color .3s var(--ease);
+}
+.worklist__tag {
+  justify-self: end; align-self: center;
+  font-size: var(--t-p3); letter-spacing: .12em; text-transform: uppercase; color: var(--g400);
+  text-align: right;
+}
+/* Case-study rows carry the same lime sector chip as the /results index, so the
+   "this is client work" signal is identical everywhere. Targeted by href — the
+   case-study rows are exactly the ones pointing at the case-study template. */
+.worklist a[href="/results/case-study"] .worklist__tag {
+  padding: .35rem .8rem; border: 1px solid var(--g700); border-radius: 999px;
+  color: var(--lime); white-space: nowrap;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.worklist a[href="/results/case-study"]:hover .worklist__tag {
+  border-color: var(--lime); background: rgba(208, 255, 109, .08);
+}
+.worklist a i {
+  font-style: normal; color: var(--g700); text-align: right;
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.worklist a:hover .worklist__name { color: var(--lime); }
+.worklist a:hover i { color: var(--lime); transform: translate(3px, -3px); }
+
+@media (max-width: 560px) {
+  .worklist a { grid-template-columns: 1fr auto; }
+  .worklist a i { display: none; }
+}
+
+/* ── career: job listings ───────────────────────────────────────────────── */
+/* A ruled index with the salary band shown up front — the trust signal, not a
+   detail hidden behind a click. */
+.jobs { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.jobs li { border-bottom: var(--rule); }
+.jobs a {
+  display: grid; align-items: baseline;
+  grid-template-columns: minmax(12rem, 1.4fr) minmax(6rem, 8rem) minmax(7rem, 9rem) auto 1.5rem;
+  gap: clamp(.6rem, 2vw, 1.75rem);
+  padding: clamp(1.2rem, 2.2vw, 1.8rem) 0;
+}
+.jobs__title {
+  font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+  transition: color .3s var(--ease);
+}
+.jobs__dept {
+  font-size: var(--t-p3); letter-spacing: .12em; text-transform: uppercase; color: var(--lime);
+}
+.jobs__meta, .jobs__pay { font-size: var(--t-p3); color: var(--g500); letter-spacing: .02em; }
+.jobs__pay { color: var(--g300); white-space: nowrap; text-align: right; }
+.jobs a i {
+  font-style: normal; color: var(--g700); text-align: right;
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.jobs a:hover .jobs__title { color: var(--lime); }
+.jobs a:hover i { color: var(--lime); transform: translateX(6px); }
+
+/* ── career: benefits ───────────────────────────────────────────────────── */
+.perks {
+  list-style: none; margin: 0; padding: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  border-top: var(--rule);
+  display: grid; gap: 1rem clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.perks li {
+  position: relative; padding-left: 1.6rem; color: var(--g300);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh);
+}
+.perks li::before {
+  content: ''; position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; background: var(--lime); border-radius: 50%;
+}
+
+/* ── result-oriented slider ─────────────────────────────────────────────── */
+.slider { border-top: var(--rule); padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+.slider__track {
+  display: flex; gap: clamp(1rem, 2vw, 1.75rem);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -ms-overflow-style: none;
+  padding-bottom: .25rem;
+}
+.slider__track::-webkit-scrollbar { display: none; }
+.slider__track:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+/* the track is draggable, so say so (the custom cursor overrides this when active) */
+.slider__track { cursor: grab; }
+.slider__track.is-dragging { cursor: grabbing; }
+.slider__track.is-dragging .slide { user-select: none; }
+/* mandatory snap would fight a free wheel/drag gesture, so it steps aside during one */
+.slider__track.is-dragging, .slider__track.is-freescroll { scroll-snap-type: none; }
+.slide {
+  scroll-snap-align: start; flex: 0 0 clamp(18rem, 62%, 34rem);
+  display: grid; align-content: start; gap: .9rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem); border: var(--rule); border-radius: 14px;
+  background: rgba(10, 10, 11, .6);
+}
+.slide__metric {
+  font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.03em;
+  color: var(--lime); font-weight: 400;
+}
+.slide__unit {
+  font-size: var(--t-p3); letter-spacing: .14em; text-transform: uppercase; color: var(--g500);
+  margin-top: -.35rem;
+}
+.slide__title {
+  margin: .5rem 0 0; font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+}
+.slide__desc {
+  margin: 0; color: var(--g400);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+.slide .link--inline { margin-top: .5rem; }
+
+.slider__nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+.slider__count { margin: 0; font-size: var(--t-p3); letter-spacing: .12em; color: var(--g500); }
+.slider__count b { color: var(--lime); font-weight: 400; }
+.slider__btns { display: flex; gap: .6rem; }
+.slider__btn {
+  width: 3rem; height: 3rem; border-radius: 999px; border: 1px solid var(--g700);
+  background: transparent; color: var(--g150); cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .3s var(--ease), border-color .3s var(--ease), opacity .3s var(--ease);
+}
+.slider__btn:hover:not(:disabled) { color: var(--lime); border-color: var(--lime); }
+.slider__btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ── contact page ───────────────────────────────────────────────────────── */
+
+/* the form is the page, so it starts in the first viewport — no scroll to input */
+.act--contactpage { padding-top: 9rem; padding-bottom: clamp(5rem, 10vh, 8rem); }
+
+/* emails are data, so they sit at body scale rather than display scale */
+.facts--contact dd {
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+.facts dd a {
+  color: var(--w); border-bottom: 1px solid var(--g700);
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.facts dd a:hover { color: var(--lime); border-bottom-color: var(--lime); }
+
+.contact__addr {
+  font-style: normal; margin: 2rem 0 1.5rem; color: var(--g500);
+  font-size: var(--t-p3); line-height: 1.9;
+}
+.contact__pitch .caption a {
+  color: var(--lime); text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ── prose ──────────────────────────────────────────────────────────────── */
+
+.prose { max-width: 68ch; display: grid; gap: 1.5rem; }
+.prose p {
+  margin: 0; color: var(--g400);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+/* the line that carries the argument. Emphasis by scale and colour — no rule,
+   no tint block, nothing bolted to its side. */
+.prose__kicker {
+  color: var(--w); max-width: 52ch; margin-top: .5rem !important;
+  font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
+}
+
+/* label above a .gets heading — a route marker, so the sequence is information */
+.gets__n {
+  display: block; margin-bottom: .75rem;
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--lime);
+}
+
+/* ── evidence blocks ────────────────────────────────────────────────────── */
+
+.evidence {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: clamp(2.5rem, 5vw, 4rem);
+  border-top: var(--rule); padding-top: clamp(2rem, 4vw, 3rem);
+}
+.evidence article { display: grid; gap: 1rem; align-content: start; }
+/* people cards: a monogram avatar leads, sized up from the compact slider one */
+.evidence--people article { gap: .75rem; }
+.evidence--people .team__av { width: 56px; height: 56px; font-size: 1rem; margin-bottom: .35rem; }
+
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.ticks li {
+  position: relative; padding-left: 1.6rem; color: var(--g300);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+.ticks li::before {
+  content: ''; position: absolute; left: 0; top: .6em;
+  width: 5px; height: 5px; background: var(--lime); border-radius: 50%;
+}
+.ticks b { color: var(--lime); font-weight: 500; }
+
+/* standalone list carrying a whole section, so it steps up to P1 */
+.ticks--wide {
+  gap: 1.1rem; max-width: 62ch;
+  border-top: var(--rule); padding-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.ticks--wide li {
+  color: var(--g150);
+  font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
+}
+.ticks--wide li::before { top: .68em; }
+
+/* ── phased timeline ────────────────────────────────────────────────────── */
+
+.phases { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.phases li {
+  display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 2.6vw, 2.2rem) 0; border-bottom: var(--rule);
+}
+.phases__when {
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--lime);
+}
+.phases li > div { display: grid; gap: .7rem; }
+.phases p {
+  margin: 0; color: var(--g400); max-width: 56ch;
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+
+/* ── tech stack ─────────────────────────────────────────────────────────── */
+
+.stack {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: var(--rule); padding-top: clamp(2rem, 4vw, 3rem);
+}
+.stack__h {
+  margin: 0 0 1rem; font-weight: 400; color: var(--g500);
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+}
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li {
+  padding: .4rem .85rem; border: var(--rule); border-radius: 999px;
+  color: var(--g150); font-size: var(--t-p3); letter-spacing: .04em;
+  transition: border-color .35s var(--ease), color .35s var(--ease);
+}
+.stack > div:hover .tags li { border-color: var(--g600); color: var(--w); }
+
+/* the roles list has no links, so it needs the row grid applied to the item */
+.services li:not(:has(a)) {
+  display: grid; align-items: baseline;
+  grid-template-columns: 3.5rem minmax(10rem, 16rem) 1fr;
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: clamp(1.1rem, 2vw, 1.6rem) 0;
+}
+
+/* ── mobile nav ─────────────────────────────────────────────────────────── */
+
+.burger {
+  display: none; margin-left: auto;
+  width: 2.5rem; height: 2.5rem; padding: 0;
+  background: none; border: var(--rule); border-radius: 999px;
+  cursor: pointer; position: relative;
+}
+.burger span {
+  position: absolute; left: 50%; width: 1rem; height: 1px;
+  background: var(--w); transform: translateX(-50%);
+  transition: transform .35s var(--ease), opacity .35s var(--ease);
+}
+.burger span:first-child { top: calc(50% - 3px); }
+.burger span:last-child  { top: calc(50% + 3px); }
+.burger[aria-expanded='true'] span:first-child { transform: translateX(-50%) translateY(3px) rotate(45deg); }
+.burger[aria-expanded='true'] span:last-child  { transform: translateX(-50%) translateY(-3px) rotate(-45deg); }
+
+.drawer {
+  position: fixed; inset: 0; z-index: 45;
+  background: rgba(4, 4, 5, .96);
+  backdrop-filter: blur(18px);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 2rem; padding: 6rem var(--pad) 3rem;
+}
+.drawer[hidden] { display: none; }
+.drawer nav { display: flex; flex-direction: column; }
+.drawer nav a {
+  font-size: clamp(1.6rem, 8vw, 2.4rem); font-weight: 500;
+  letter-spacing: -0.02em; color: var(--w);
+  padding: .85rem 0; border-bottom: var(--rule);
+}
+.drawer nav a:active { color: var(--lime); }
+.drawer .btn { align-self: flex-start; }
+
+/* mobile disclosure for the Services group */
+.drawer__group summary {
+  list-style: none; cursor: pointer;
+  font-size: clamp(1.6rem, 8vw, 2.4rem); font-weight: 500;
+  letter-spacing: -0.02em; color: var(--w);
+  padding: .85rem 0; border-bottom: var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawer__group summary::-webkit-details-marker { display: none; }
+.drawer__group summary::after {
+  content: ''; width: 9px; height: 9px; flex: none;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .3s var(--ease);
+}
+.drawer__group[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.drawer__group[open] summary { color: var(--lime); }
+.drawer__group > a {
+  font-size: 1.05rem !important; color: var(--g300) !important;
+  padding: .6rem 0 .6rem 1rem !important;
+}
+.drawer__h {
+  margin: 1.1rem 0 .35rem; font-weight: 400; color: var(--g500);
+  font-size: var(--t-p3); letter-spacing: .16em; text-transform: uppercase;
+}
+.drawer__meta { font-size: .72rem; color: var(--g500); margin: 0; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ── services index ─────────────────────────────────────────────────────── */
+
+.services { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.services li { border-bottom: var(--rule); }
+.services a {
+  display: grid; align-items: baseline;
+  grid-template-columns: 3.5rem minmax(10rem, 16rem) 1fr auto;
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: clamp(1.1rem, 2vw, 1.6rem) 0;
+  transition: color .35s var(--ease);
+}
+.services__n { font-size: .72rem; color: var(--g600); }
+.services__t {
+  font-weight: 500; color: var(--w);
+  font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
+}
+.services__d {
+  color: var(--g500);
+  font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+}
+.services a i {
+  font-style: normal; color: var(--g600);
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.services a:hover .services__t { color: var(--lime); }
+.services a:hover .services__n { color: var(--lime); }
+.services a:hover i { color: var(--lime); transform: translateX(6px); }
+
+/* ── client names ───────────────────────────────────────────────────────── */
+
+.clients {
+  list-style: none; display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin: 3rem 0 0; padding: 0;
+}
+.clients li {
+  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--g500);
+}
+
+/* ── contact + form ─────────────────────────────────────────────────────── */
+
+.contact {
+  display: grid; gap: clamp(3rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+}
+.facts--stack { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3rem; }
+
+/* The form is the one place the visitor has to work, so it gets a real surface
+   instead of floating over the film. Solid, not glass: a panel, declared once
+   with a hairline and no shadow. */
+.form {
+  display: grid; gap: 1.75rem 2rem; grid-template-columns: 1fr 1fr;
+  background: rgba(7, 7, 8, .95);
+  border: var(--rule);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 3vw, 2.6rem);
+}
+.field { display: flex; flex-direction: column; }
+.field--wide { grid-column: 1 / -1; }
+.field label, .check span { font-size: .92rem; color: var(--g300); }
+.field label { margin-bottom: .6rem; }
+.field s, .check s { color: var(--lime); text-decoration: none; }
+
+.field input, .field textarea {
+  font: inherit; font-size: 1rem; color: var(--w);
+  background: transparent; border: 0; border-bottom: 1px solid var(--g600);
+  padding: .65rem 0; border-radius: 0;
+  transition: border-color .3s var(--ease);
+}
+.field textarea { resize: vertical; min-height: 7rem; }
+.field input::placeholder, .field textarea::placeholder { color: var(--g600); }
+.field input:hover, .field textarea:hover { border-bottom-color: var(--g500); }
+.field input:focus, .field textarea:focus {
+  outline: none; border-bottom-color: var(--lime);
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: none; }
+
+.filewrap { display: flex; flex-direction: column; gap: .7rem; }
+/* no rule under this one: the button already says what it does, and a dashed
+   border here collided with the size hint */
+.field input[type='file'] {
+  border-bottom: 0; padding: .3rem 0; font-size: .9rem; color: var(--g400);
+}
+.field input[type='file']::file-selector-button {
+  font: inherit; font-family: var(--font-mono); font-size: .72rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  background: var(--g900); color: var(--g150);
+  border: var(--rule); border-radius: 999px;
+  padding: .45rem .9rem; margin-right: .9rem; cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.field input[type='file']::file-selector-button:hover { background: var(--lime); color: var(--k); }
+.filewrap__hint { font-size: .68rem; color: var(--g600); letter-spacing: .1em; text-transform: uppercase; }
+
+.counter { margin: .5rem 0 0; font-size: .68rem; color: var(--g600); text-align: right; }
+
+.err {
+  margin: .45rem 0 0; font-family: var(--font-mono); font-size: .7rem;
+  letter-spacing: .04em; color: #EA0000; min-height: 1em;
+}
+.field.is-bad input, .field.is-bad textarea { border-bottom-color: #EA0000; }
+
+.check {
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr;
+  gap: .8rem; align-items: start; cursor: pointer;
+}
+.check input {
+  appearance: none; width: 1.15rem; height: 1.15rem; margin: .12rem 0 0;
+  background: transparent; border: 1px solid var(--g600); border-radius: 3px;
+  cursor: pointer; position: relative; flex: none;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease);
+}
+.check input:checked { background: var(--lime); border-color: var(--lime); }
+.check input:checked::after {
+  content: ''; position: absolute; left: 50%; top: 47%;
+  width: 5px; height: 9px; border: solid var(--k);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -55%) rotate(45deg);   /* centred regardless of box size */
+}
+.check .err { grid-column: 2; min-height: 0; }
+.check:hover input { border-color: var(--g400); }
+.check span a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+.check.is-bad input { border-color: #EA0000; }
+
+.form__foot {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.25rem;
+  align-items: center; margin-top: .5rem;
+}
+.form__legal { font-size: .68rem; color: var(--g600); margin: 0; max-width: 24ch; }
+.form__status {
+  grid-column: 1 / -1; margin: 0; font-family: var(--font-mono);
+  font-size: .8rem; color: var(--lime); min-height: 1.2em;
+}
+.form__status.is-bad { color: #EA0000; }
+#submitBtn[disabled] { opacity: .55; pointer-events: none; }
+
+/* ── responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .contact { grid-template-columns: 1fr; }
+  .services a { grid-template-columns: 2.5rem 1fr auto; }
+  .services__d { display: none; }
+  /* two up: suppress the rule on every row's last cell, or it draws into space */
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > div:nth-child(2n)::after { content: none; }
+}
+
+@media (max-width: 960px) {
+  .voices { grid-template-columns: minmax(0, 1fr); }
+  .voices figure::after { content: none; }
+}
+
+@media (max-width: 900px) {
+  .nav__links, .nav__cta { display: none; }
+  .burger { display: block; }
+  .gets article { grid-template-columns: 1fr; gap: 1rem; }
+  /* No dock on mobile: the burger drawer is the navigation there, and a pinned
+     bar would eat scarce vertical space and sit under the thumb. */
+  .dock { display: none; }
+  /* with the dock gone the switch takes the bottom-left corner back */
+  .fxswitch { bottom: clamp(1rem, 2vw, 1.5rem); }
+  .facts > div { border-right: 0; padding-left: 0 !important; }
+  .evidence { grid-template-columns: minmax(0, 1fr); }
+  .act--pagehero { min-height: auto; padding-top: 7.5rem; }
+}
+
+@media (max-width: 900px) {
+  /* thumb holds a column of its own on the left; name over description, tag
+     beneath. Every child is placed explicitly — grid auto-placement mixes badly
+     with partially-positioned items and leaves stray empty cells. */
+  .cases a { grid-template-columns: auto 1fr auto; gap: .55rem 1rem; align-items: start; }
+  .cases .thumb { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .cases__name { grid-column: 2; grid-row: 1; }
+  .cases a i { grid-column: 3; grid-row: 1; }
+  .cases__what { grid-column: 2 / -1; grid-row: 2; }
+  .cases__tag { grid-column: 2; grid-row: 3; justify-self: start; }
+}
+@media (max-width: 560px) {
+  /* at phone width the thumb would squeeze the title, so the copy takes over */
+  .cases .thumb, .posts .thumb { display: none; }
+}
+
+@media (max-width: 820px) {
+  /* jobs: title + pay on top line, dept/meta beneath */
+  .jobs a {
+    grid-template-columns: 1fr auto;
+    gap: .3rem 1rem;
+  }
+  .jobs__title { grid-column: 1; }
+  .jobs__pay { grid-column: 2; grid-row: 1; }
+  .jobs__dept, .jobs__meta { grid-column: 1 / -1; }
+  .jobs a i { display: none; }
+}
+
+@media (max-width: 620px) {
+  .phases li { grid-template-columns: 1fr; gap: .75rem; }
+  .services li:not(:has(a)) { grid-template-columns: 2.5rem 1fr; }
+  .services li:not(:has(a)) .services__d { display: none; }
+}
+
+@media (max-width: 620px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .kpis > div::after { content: none; }
+}
+
+@media (max-width: 560px) {
+  .stalls li { grid-template-columns: 1fr; gap: .5rem; }
+  .form { grid-template-columns: 1fr; }
+  .facts--stack { grid-template-columns: 1fr; }
+  /* no room for a side-by-side scene on a phone: the film becomes texture */
+  .grain {
+    background:
+      linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.82)),
+      radial-gradient(150% 100% at 50% 40%, transparent 30%, rgba(0,0,0,.7) 100%);
+  }
+}
+
+/* ── reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .strike::after { --s: 1; }
+  #film { opacity: .35; }
+  .marquee__track { transform: none !important; }
+}

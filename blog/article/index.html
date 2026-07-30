@@ -1,0 +1,118 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Article | Appunite Blog</title>
+<meta name="description" content="The article reading template for the redesigned Appunite blog. The full body is served from the CMS." />
+<link rel="canonical" href="https://www.appunite.com/blog" />
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Article | Appunite Blog" />
+<meta property="og:site_name" content="Appunite" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="/brand/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+
+<!--
+  THESIS: one shared reading template for every blog post — real header and a
+  reading column tuned for long-form, with the canonical body served by the CMS.
+  Refuses the stock-photo-card article template.
+  OWN-WORLD: inherits the system in DESIGN.md. Film runs ambient, quiet behind text.
+  STORY: a reader lands on the post, reads the lead, opens the full piece.
+  FIRST VIEWPORT: category, title, byline — no chrome before the words.
+  FORM: single reading column, measured 46rem; sample body shows the CMS shape.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+<!-- @include film -->
+<!-- @include nav -->
+
+<main id="main">
+
+  <article class="act article__head" id="top">
+    <div class="wrap article__wrap">
+      <p class="crumb mono"><a href="/">Appunite</a> <i>/</i> <a href="/blog">Blog</a> <i>/</i> Article</p>
+      <span class="article__cat">Business Strategy</span>
+      <h1 class="article__title" data-split>Agents won't run your back office. Custom software will.</h1>
+      <p class="article__byline">
+        <!-- PLACEHOLDER IMAGE — replace src + alt with the author's photo -->
+        <img class="avatar" src="/brand/placeholders/avatar.svg" alt="Placeholder for Karol Wojtaszek's photo" width="200" height="200" />
+        <b>Karol Wojtaszek</b> <span>CEO, Appunite</span> <span>3 min read</span>
+      </p>
+
+      <!-- PLACEHOLDER IMAGE — replace src + alt with the article's cover image -->
+      <figure class="figure figure--cover" data-reveal>
+        <img src="/brand/placeholders/ui-wide.svg" alt="Placeholder for the article cover image"
+          width="1600" height="900" />
+      </figure>
+
+      <p class="article__lead" data-reveal>
+        Each function in your company is a service — AP, AR, sales ops, recruiting, support — run
+        by a domain expert whose judgment closes the books and gets the deal done. Two stories try
+        to scale that work without the expert: replace them with an agent, or buy a generic
+        platform. Both have failed the same way for two decades.
+      </p>
+
+      <div class="article__body" data-reveal>
+        <h2>The Claude era changes the math</h2>
+        <p>Code is now cheap enough to build the custom thing in weeks, not quarters. The
+          deliverable is not an agent. It is a custom back office that holds the function's quality
+          and governance as code — with the expert sitting on top of the system instead of inside
+          it.</p>
+        <!-- PLACEHOLDER IMAGE — inline figure; replace src + alt (diagrams, screenshots) -->
+        <figure class="figure">
+          <div class="mockup mockup--browser">
+            <img src="/brand/placeholders/ui-wide.svg" alt="Placeholder for an inline diagram or screenshot"
+              width="1600" height="900" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>Inline figure — diagrams, screenshots or charts sit here.</figcaption>
+        </figure>
+
+        <h2>Why generic platforms keep losing</h2>
+        <p>Buying software that almost fits means configuring around the gaps forever. Building
+          software that fits is now faster than configuring software that almost fits — and it is
+          yours, shaped to how your company actually operates.</p>
+      </div>
+
+      <div class="article__cta">
+        <a class="btn" href="https://www.appunite.com/blog/agents-wont-run-your-back-office" target="_blank" rel="noopener">Read the full article<span aria-hidden="true">&nbsp;&#8599;</span></a>
+        <a class="link" href="/blog">Back to the blog<i>&rarr;</i></a>
+      </div>
+      <p class="article__note mono" data-reveal>
+        Article template · the full body is served from the CMS.
+      </p>
+    </div>
+  </article>
+
+  <section class="act" id="more">
+    <div class="wrap">
+      <h2 class="h-section" data-split>More from the blog.</h2>
+      <ul class="posts">
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Karol Wojtaszek · Elixir · 7 min read</span><span class="posts__title">How your business can benefit from using Elixir and Phoenix</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · 10 min read</span><span class="posts__title">Not every problem needs code: discovery before building custom software</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Kamil Beker · AI · 9 min read</span><span class="posts__title">Integrating generative AI into Elixir apps with the Jido agentic framework</span></span><i aria-hidden="true">&rarr;</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="act act--close" id="contact">
+    <div class="wrap contact">
+      <div class="contact__pitch">
+        <h2 class="h-statement h-statement--hero" data-split>Let our experience be your&nbsp;asset.</h2>
+        <p class="lede" data-reveal>
+          We're here to understand your challenge and prepare a strategic recommendation for you.
+        </p>
+      </div>
+      <!-- @include form -->
+    </div>
+  </section>
+
+</main>
+
+<!-- @include footer -->
+<!-- @include cookie -->
+<!-- @include dockbar -->
+<!-- @include switch -->
+
+<script type="module" src="/src/main.js"></script>

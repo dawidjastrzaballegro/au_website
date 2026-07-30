@@ -1,0 +1,38 @@
+<section class="cookie" id="cookie" aria-label="Cookie consent" hidden>
+  <div class="wrap cookie__inner">
+    <div class="cookie__intro">
+      <h2 class="cookie__h mono">Cookies</h2>
+      <p>We use cookies to run this site, understand traffic and improve your experience. Accept
+        all, or choose what to allow. See our
+        <a href="https://cdn.prod.website-files.com/663f21316b6875529250e2ef/670e1b91a0d87a6542e8d934_Privacy%20Policy.pdf" target="_blank" rel="noopener">Privacy Policy</a>
+        and
+        <a href="https://cdn.prod.website-files.com/663f21316b6875529250e2ef/670e1b91f2bf80bf01abb6e8_Cookie%20Policy.pdf" target="_blank" rel="noopener">Cookie Policy</a>.</p>
+    </div>
+
+    <form class="cookie__manage" id="cookieManage" hidden>
+      <label class="cookie__opt">
+        <span class="cookie__opt-txt"><b>Necessary</b><small>Required for the site to work.</small></span>
+        <input type="checkbox" checked disabled aria-label="Necessary cookies, always on" />
+      </label>
+      <label class="cookie__opt">
+        <span class="cookie__opt-txt"><b>Functional</b><small>Remembers your preferences.</small></span>
+        <input type="checkbox" name="functional" />
+      </label>
+      <label class="cookie__opt">
+        <span class="cookie__opt-txt"><b>Statistical</b><small>Anonymous usage analytics.</small></span>
+        <input type="checkbox" name="statistical" />
+      </label>
+      <label class="cookie__opt">
+        <span class="cookie__opt-txt"><b>Marketing</b><small>Personalised content and ads.</small></span>
+        <input type="checkbox" name="marketing" />
+      </label>
+    </form>
+
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--ghost" data-cookie="decline">Decline</button>
+      <button type="button" class="btn btn--ghost" data-cookie="manage" id="cookieManageBtn" aria-expanded="false" aria-controls="cookieManage">Manage</button>
+      <button type="button" class="btn" data-cookie="save" id="cookieSave" hidden>Save settings</button>
+      <button type="button" class="btn" data-cookie="accept">Accept all</button>
+    </div>
+  </div>
+</section>

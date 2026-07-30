@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Indexable routes only. The two shared CMS templates (/results/case-study and
+  /blog/article) are deliberately excluded: they carry <meta name="robots"
+  content="noindex"> and canonicalise to their parent listing.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.appunite.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+
+  <url><loc>https://www.appunite.com/elixir-development-service</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.appunite.com/main-services/team-augmentation</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.appunite.com/main-services/product-delivery-team</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.appunite.com/main-services/mcp-server-implementation</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.appunite.com/ai</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://www.appunite.com/services/frontend-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/services/ios-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/services/android-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/services/flutter-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/services/design</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <url><loc>https://www.appunite.com/results</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.appunite.com/about-us</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/career</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.appunite.com/blog</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.appunite.com/get-in-touch</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>

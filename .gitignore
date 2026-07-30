@@ -1,0 +1,19 @@
+# dependencies — reinstall with `npm install`
+node_modules/
+
+# build output — regenerate with `npm run build`
+dist/
+
+# local tool config (personal; launch.json is shared on purpose)
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# logs
+npm-debug.log*
+yarn-error.log*

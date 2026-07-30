@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Shared templates, not real pages — they also carry <meta name="robots" content="noindex">
+Disallow: /results/case-study
+Disallow: /blog/article
+
+Sitemap: https://www.appunite.com/sitemap.xml

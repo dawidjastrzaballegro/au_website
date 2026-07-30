@@ -1,0 +1,12 @@
+# Normalise line endings in the repo (LF), regardless of the OS committing.
+# Without this, a Windows checkout commits CRLF and every teammate on macOS or
+# Linux sees the whole file as changed.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

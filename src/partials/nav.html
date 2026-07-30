@@ -1,0 +1,76 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="/" aria-label="Appunite — home">
+    <img src="/brand/logotype-white.svg" alt="Appunite" width="112" height="30" />
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <button class="nav__trigger" id="servicesTrigger" aria-expanded="false" aria-controls="servicesMenu">
+      Services<svg viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" /></svg>
+    </button>
+    <a href="/blog">Blog</a>
+    <a href="/career">Career</a>
+    <a href="/results">Our Results</a>
+    <a href="/about-us">About Us</a>
+  </nav>
+  <a class="btn btn--sm nav__cta" href="#contact">Get in Touch</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- Services mega menu. Group order and item order mirror appunite.com exactly. -->
+<div class="megamenu" id="servicesMenu" hidden>
+  <div class="wrap megamenu__inner">
+    <section>
+      <p class="mono megamenu__h">Engineering</p>
+      <ul class="megamenu__list megamenu__list--two">
+        <li><a href="/elixir-development-service">Elixir<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/main-services/product-delivery-team">Product Delivery Team<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/services/android-development">Android<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/main-services/team-augmentation">Team Augmentation<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/services/ios-development">iOS<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/services/frontend-development">Frontend<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/services/flutter-development">Flutter<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/services/design">Design<i aria-hidden="true">&rarr;</i></a></li>
+      </ul>
+    </section>
+    <section>
+      <p class="mono megamenu__h">AI Solutions</p>
+      <ul class="megamenu__list">
+        <li><a href="/ai">AI Implementation<i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/main-services/mcp-server-implementation">MCP Implementation<i aria-hidden="true">&rarr;</i></a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Mobile">
+    <!-- the logo is the only route home on desktop; on mobile it needs a real
+         list item, since the drawer covers the header while it is open -->
+    <a href="/">Home</a>
+    <!-- native disclosure: accessible without a line of JS -->
+    <details class="drawer__group">
+      <summary>Services</summary>
+      <p class="mono drawer__h">Engineering</p>
+      <a href="/elixir-development-service">Elixir</a>
+      <a href="/main-services/product-delivery-team">Product Delivery Team</a>
+      <a href="/services/android-development">Android</a>
+      <a href="/main-services/team-augmentation">Team Augmentation</a>
+      <a href="/services/ios-development">iOS</a>
+      <a href="/services/frontend-development">Frontend</a>
+      <a href="/services/flutter-development">Flutter</a>
+      <a href="/services/design">Design</a>
+      <p class="mono drawer__h">AI Solutions</p>
+      <a href="/ai">AI Implementation</a>
+      <a href="/main-services/mcp-server-implementation">MCP Implementation</a>
+    </details>
+    <a href="/blog">Blog</a>
+    <a href="/career">Career</a>
+    <a href="/results">Our Results</a>
+    <a href="/about-us">About Us</a>
+  </nav>
+  <a class="btn btn--lg" href="#contact">Get in Touch</a>
+  <p class="mono drawer__meta">Elixir since 2015 · 14M+ users served</p>
+</div>

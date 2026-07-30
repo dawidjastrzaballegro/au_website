@@ -1,0 +1,17 @@
+# Netlify caching. Lands in dist/ (Vite copies public/), so it applies to both
+# drag-and-drop deploys and git-based ones.
+
+# Default: HTML and anything else must revalidate, so a redeploy shows at once.
+# noindex keeps this WIP/stakeholder preview out of search engines — remove it
+# once this becomes the real production site.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
+# Hashed build assets (main-XXXX.js/.css) never change — cache them hard.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Brand SVGs change rarely.
+/brand/*
+  Cache-Control: public, max-age=86400

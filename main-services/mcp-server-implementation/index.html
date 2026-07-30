@@ -1,0 +1,234 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MCP Server Implementation | Appunite</title>
+<meta name="description" content="Make your SaaS agent-ready in 14 days. A fast, secure MCP server built in Elixir with FastMCP, deployed to production. Fixed fee $2,500." />
+<link rel="canonical" href="https://www.appunite.com/main-services/mcp-server-implementation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.appunite.com/main-services/mcp-server-implementation" />
+<meta property="og:title" content="MCP Server Implementation | Appunite" />
+<meta property="og:description" content="Wrap your product in an MCP server so agents can query, summarize and analyze your data. 14 days, fixed fee $2,500." />
+<meta property="og:site_name" content="Appunite" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="/brand/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Appunite",
+      "item": "https://www.appunite.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MCP Server Implementation"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "MCP Server Implementation",
+  "serviceType": "MCP Server Implementation",
+  "description": "Make your SaaS agent-ready in 14 days. A fast, secure MCP server built in Elixir with FastMCP, deployed to production. Fixed fee $2,500.",
+  "url": "https://www.appunite.com/main-services/mcp-server-implementation",
+  "provider": {
+    "@id": "https://www.appunite.com/#organization"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2500",
+    "priceCurrency": "USD",
+    "url": "https://www.appunite.com/main-services/mcp-server-implementation"
+  }
+}
+</script>
+
+<!--
+  THESIS: this is the one page with a fixed price and a fixed clock, so the offer
+  itself is the hero — the number leads, not a promise. Refuses the SaaS-service
+  template of a vague "let's talk" and a hidden rate.
+  OWN-WORLD: inherits the system in DESIGN.md — black void, Appunite lime accent,
+  UI Tokens type scale, rules instead of cards. Film runs ambient.
+  STORY: a SaaS CTO sees agents coming, sees a bounded 14-day fixed-fee build,
+  and books it without a discovery loop.
+  FIRST VIEWPORT: H1 long hero with the price and timeline stated as measured
+  facts directly beneath, and the booking action inline.
+  FORM: editorial descent; deliverables as ruled rows, terms as measured values.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+<!-- @include film -->
+<!-- @include nav -->
+
+<main id="main">
+
+  <section class="act act--pagehero" id="top">
+    <div class="wrap">
+      <p class="crumb mono"><a href="/">Appunite</a> <i>/</i> MCP Server Implementation</p>
+      <h1 class="h-statement h-statement--hero" data-split>
+        Make your SaaS <em>agent-ready</em> in 14&nbsp;days.
+      </h1>
+      <p class="lede" data-reveal>
+        We'll wrap your product in a fast, secure MCP server, so agents like Claude can query,
+        summarize and analyze your data with zero manual prompts. Book your MCP server build at
+        a fixed price, with no back-and-forth.
+      </p>
+      <div class="row" data-reveal>
+        <a class="btn" href="#contact">Schedule a meeting</a>
+        <a class="link" href="#included">See what's included<i>&rarr;</i></a>
+      </div>
+      <dl class="facts" data-reveal>
+        <div><dt>Fixed fee</dt><dd class="mono">$2,500</dd></div>
+        <div><dt>Timeline</dt><dd class="mono">14 calendar days</dd></div>
+        <div><dt>Built with</dt><dd class="mono">Elixir · FastMCP</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="act" id="problem" data-nav="Problem">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Your data is ready, but your product isn't.</h2>
+      <p class="body" data-reveal style="margin-bottom:2.5rem">
+        Agent-driven automation is coming fast, but most SaaS tools aren't built for it.
+      </p>
+      <ol class="stalls">
+        <li><span class="mono">You have</span><p>A platform rich in structured data — users, records, activity.</p></li>
+        <li><span class="mono">But</span><p>LLMs struggle to fetch, analyze and summarize it without guidance.</p></li>
+        <li><span class="mono">And</span><p>Your engineering team doesn't have time to wrap your API with agent-ready context.</p></li>
+      </ol>
+      <p class="body prose__kicker" data-reveal>
+        You don't need to refactor your app. You just need an MCP server — fast.
+      </p>
+    </div>
+  </section>
+
+  <section class="act" id="included" data-nav="Included">
+    <div class="wrap">
+      <h2 class="h-section" data-split>What's included in the implementation.</h2>
+      <p class="body" data-reveal style="margin-bottom:3rem">
+        We build a fully functioning MCP server tailored to your platform, using Elixir and the
+        FastMCP framework.
+      </p>
+      <div class="gets">
+        <article data-get>
+          <h3>Built on FastMCP</h3>
+          <p>A clean, structured interface between your SaaS platform and agents like Claude
+            or ChatGPT.</p>
+        </article>
+        <article data-get>
+          <h3>Designed for LLM utility</h3>
+          <p>We focus on the tasks LLMs excel at: organizing and grouping structured data,
+            reporting on metrics such as time-to-hire or drop-off, summarizing pipeline
+            insights, and analyzing large datasets via agent queries.</p>
+        </article>
+        <article data-get>
+          <h3>Secure by default</h3>
+          <p>Includes bearer token auth for safe integration.</p>
+        </article>
+        <article data-get>
+          <h3>Deployed to Fly.io</h3>
+          <p>Production-ready, containerized and easy to connect to your platform.</p>
+        </article>
+        <article data-get>
+          <h3>Agent-ready output</h3>
+          <p>The server is usable by Claude Desktop or any agent platform that can speak MCP.</p>
+        </article>
+      </div>
+      <p class="body prose__kicker" data-reveal>
+        Example: the MCP server we built for Recruitee was production-ready in days.
+      </p>
+    </div>
+  </section>
+
+  <section class="act" id="walkaway" data-nav="Outcome">
+    <div class="wrap">
+      <h2 class="h-section" data-split>What you'll walk away with.</h2>
+      <ul class="ticks ticks--wide" data-reveal>
+        <li>A production-ready MCP server deployed to servers</li>
+        <li>LLM-ready endpoints for summarizing, reporting and analyzing</li>
+        <li>Security, auth and integration docs</li>
+        <li>Full code ownership and documentation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="act" id="why" data-nav="Why">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Why SaaS teams use this service.</h2>
+      <ol class="stalls">
+        <li><span class="mono">14 days</span><p>Agent-ready fast. Skip the backlog and start shipping.</p></li>
+        <li><span class="mono">Plug-in</span><p>Plug-and-play with modern agent interfaces.</p></li>
+        <li><span class="mono">Zero load</span><p>Zero distraction for your core team — we build and deploy.</p></li>
+        <li><span class="mono">Custom</span><p>Custom-built to your product's domain and API.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="act" id="terms" data-nav="Pricing">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Pricing &amp; engagement.</h2>
+      <ol class="stalls">
+        <li><span class="mono">$2,500</span><p>Fixed fee — no scope creep.</p></li>
+        <li><span class="mono">14 days</span><p>Calendar days to delivery.</p></li>
+        <li><span class="mono">Included</span><p>Setup, deployment, security, testing and documentation.</p></li>
+        <li><span class="mono">Guaranteed</span><p>No surprises — just agent readiness.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="act" id="work" data-nav="In the open">
+    <div class="wrap">
+      <h2 class="h-section" data-split>See it in the open.</h2>
+      <ul class="worklist">
+        <li><a href="https://github.com/EmpoweredHouse/recruitee-mcp-server" target="_blank" rel="noopener"><span class="worklist__name">Recruitee MCP server</span><span class="worklist__tag mono">Open source</span><i aria-hidden="true">&#8599;</i></a></li>
+        <li><a href="https://github.com/appunite" target="_blank" rel="noopener"><span class="worklist__name">Appunite on GitHub</span><span class="worklist__tag mono">Open source</span><i aria-hidden="true">&#8599;</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="act act--services" id="services">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Everything else we ship.</h2>
+      <!-- @include services-index -->
+    </div>
+  </section>
+
+  <section class="act act--close" id="contact">
+    <div class="wrap contact">
+      <div class="contact__pitch">
+        <h2 class="h-statement h-statement--hero" data-split>Turn your SaaS into an agent&nbsp;interface.</h2>
+        <p class="lede" data-reveal>
+          Whether you're an ATS, a CRM or any data-rich SaaS tool — your platform could be
+          agent-powered in days. Book your MCP build and unlock the next wave of automation.
+        </p>
+        <dl class="facts facts--stack" data-reveal>
+          <div><dt>Fee</dt><dd class="mono">$2,500 fixed</dd></div>
+          <div><dt>Delivery</dt><dd class="mono">14 days</dd></div>
+        </dl>
+      </div>
+      <!-- @include form -->
+    </div>
+  </section>
+
+</main>
+
+<!-- @include footer -->
+<!-- @include cookie -->
+<!-- @include dockbar -->
+<!-- @include switch -->
+
+<script type="module" src="/src/main.js"></script>

@@ -1,0 +1,15 @@
+# Netlify config for git-based deploys (connect the repo → auto-deploy on push).
+# For drag-and-drop of dist/, Netlify ignores [build] and just serves the folder;
+# caching still applies via the copied dist/_headers (source: public/_headers).
+#
+# Clean URLs work out of the box: each route is a folder with an index.html
+# (dist/about-us/index.html → served at /about-us), and Netlify's Pretty URLs
+# strip .html and normalise trailing slashes by default — no redirect rules needed.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Pin a modern Node for the build.
+[build.environment]
+  NODE_VERSION = "20"

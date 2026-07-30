@@ -1,0 +1,147 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elixir, Phoenix &amp; AI Engineering Blog | Appunite</title>
+<meta name="description" content="Field notes on Elixir, Phoenix, AI and building custom software that lasts — from the Appunite engineering team." />
+<link rel="canonical" href="https://www.appunite.com/blog" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.appunite.com/blog" />
+<meta property="og:title" content="Elixir, Phoenix &amp; AI Engineering Blog | Appunite" />
+<meta property="og:description" content="Elixir, Phoenix, AI and the honest reality of building custom software — from the Appunite team." />
+<meta property="og:site_name" content="Appunite" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="/brand/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Appunite",
+      "item": "https://www.appunite.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Elixir, Phoenix &amp; AI Engineering Blog | Appunite",
+  "description": "Field notes on Elixir, Phoenix, AI and building custom software that lasts — from the Appunite engineering team.",
+  "url": "https://www.appunite.com/blog",
+  "isPartOf": {
+    "@id": "https://www.appunite.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://www.appunite.com/#organization"
+  }
+}
+</script>
+
+<!--
+  THESIS: a reading index that leads with the writing itself — author and title,
+  no thumbnail chrome — so the ideas do the selling. Refuses the card-grid-of-
+  stock-images blog template.
+  OWN-WORLD: inherits the system in DESIGN.md — black void, Appunite lime accent,
+  UI Tokens type scale, rules instead of cards. Film runs ambient.
+  STORY: a reader scans authors and titles, opens the piece that speaks to them.
+  FIRST VIEWPORT: H1 long hero and a straight line into the recommended reads.
+  FORM: two ruled indexes — recommended, then latest.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+<!-- @include film -->
+<!-- @include nav -->
+
+<main id="main">
+
+  <section class="act act--pagehero" id="top">
+    <div class="wrap">
+      <p class="crumb mono"><a href="/">Appunite</a> <i>/</i> Blog</p>
+      <h1 class="h-statement h-statement--hero" data-split>
+        Field notes on Elixir, AI <em>and building software that lasts.</em>
+      </h1>
+      <p class="lede" data-reveal>
+        What we've learned shipping and rescuing production systems — the wins, the pivots, and
+        the honest verdicts. Written by the people who build.
+      </p>
+      <div class="row" data-reveal>
+        <a class="btn" href="#all">Read the latest</a>
+        <a class="link" href="#contact">Get in touch<i>&rarr;</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" id="recommended" data-nav="Recommended">
+    <div class="wrap">
+      <h2 class="h-section" data-split>Recommended articles.</h2>
+      <ul class="posts">
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Karol Wojtaszek · Business Strategy · 7 min read</span><span class="posts__title">How your business can benefit from using Elixir and Phoenix</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Kamil Beker · AI · 9 min read</span><span class="posts__title">Integrating generative AI into Elixir apps with the Jido agentic framework</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 11 min read</span><span class="posts__title">The honest verdict: we built it, and we're probably sunsetting it</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Karol Wojtaszek · Business Strategy · 3 min read</span><span class="posts__title">Agents won't run your back office. Custom software will.</span></span><i aria-hidden="true">&rarr;</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="act" id="all" data-nav="All posts">
+    <div class="wrap">
+      <h2 class="h-section" data-split>All posts.</h2>
+      <div class="filters" role="tablist" aria-label="Filter posts by category">
+        <button type="button" class="chip is-active" data-filter="all" role="tab" aria-selected="true">All posts</button>
+        <button type="button" class="chip" data-filter="Business Strategy" role="tab" aria-selected="false">Business Strategy</button>
+        <button type="button" class="chip" data-filter="AI" role="tab" aria-selected="false">AI</button>
+        <button type="button" class="chip" data-filter="Insights" role="tab" aria-selected="false">Insights</button>
+      </div>
+      <ul class="posts" id="postList">
+        <li data-cat="Business Strategy"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Karol Wojtaszek · Business Strategy · 7 min read</span><span class="posts__title">How your business can benefit from using Elixir and Phoenix</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Business Strategy"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Andrzej Wyduba · Business Strategy · 7 min read</span><span class="posts__title">Why choose Elixir for the development of your products?</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Business Strategy"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Amelia Kaczmarek · Business Strategy · 7 min read</span><span class="posts__title">Why is Elixir the best language for an MVP?</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="AI"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Kamil Beker · AI · 9 min read</span><span class="posts__title">Integrating generative AI into Elixir apps with the Jido agentic framework</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Business Strategy"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Karol Wojtaszek · Business Strategy · 3 min read</span><span class="posts__title">Agents won't run your back office. Custom software will.</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Insights"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 11 min read</span><span class="posts__title">The honest verdict: we built it, and we're probably sunsetting it</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Insights"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 11 min read</span><span class="posts__title">When architecture meets reality: two mid-build pivots and what they taught us</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Insights"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 11 min read</span><span class="posts__title">One operator, zero manual lines: an AI-assisted development workflow</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Insights"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 10 min read</span><span class="posts__title">Not every problem needs code: discovery before building custom software</span></span><i aria-hidden="true">&rarr;</i></a></li>
+        <li data-cat="Insights"><a href="/blog/article"><span class="thumb" aria-hidden="true"><img src="/brand/placeholders/ui-wide.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="posts__body"><span class="posts__meta mono">Appunite Team · Insights · 9 min read</span><span class="posts__title">We ran the numbers. Then we ran the scoping. They didn't agree.</span></span><i aria-hidden="true">&rarr;</i></a></li>
+      </ul>
+      <p class="caption" id="postEmpty" hidden>No posts in this category yet.</p>
+      <p class="caption" data-reveal style="margin-top:1.5rem">
+        The full, live archive lives at
+        <a href="https://www.appunite.com/blog">appunite.com/blog</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="act act--close" id="contact">
+    <div class="wrap contact">
+      <div class="contact__pitch">
+        <h2 class="h-statement h-statement--hero" data-split>Get to know&nbsp;Appunite.</h2>
+        <p class="lede" data-reveal>
+          Discover how we can support your business with innovative solutions and expert
+          guidance. Our team is ready to explore the opportunities together.
+        </p>
+      </div>
+      <!-- @include form -->
+    </div>
+  </section>
+
+</main>
+
+<!-- @include footer -->
+<!-- @include cookie -->
+<!-- @include dockbar -->
+<!-- @include switch -->
+
+<script type="module" src="/src/main.js"></script>

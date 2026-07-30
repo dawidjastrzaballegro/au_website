@@ -1,0 +1,31 @@
+<section class="act act--beam" id="resilience" data-act="3" data-nav="Resilience">
+  <div class="wrap">
+    <h2 class="h-section" data-split>Poke it. It heals&nbsp;itself.</h2>
+    <p class="body" data-reveal>
+      This is the BEAM — the runtime Elixir runs on. Every dot is a process supervised by the one
+      above it. Crash one and its supervisor restarts it in milliseconds. Your product stays up.
+    </p>
+
+    <div class="beam" id="beam" data-reveal>
+      <canvas class="beam__canvas" id="beamCanvas" role="img"
+        aria-label="Interactive supervision tree: a supervisor process restarts worker processes when they crash"></canvas>
+
+      <div class="beam__hud mono" aria-hidden="true">
+        <span class="beam__stat"><b data-stat="proc">6</b> processes</span>
+        <span class="beam__stat"><b data-stat="restart">0</b> restarts</span>
+        <span class="beam__stat beam__stat--up"><b>100%</b> uptime</span>
+      </div>
+
+      <div class="beam__controls">
+        <button type="button" class="btn btn--ghost" data-act="kill">Crash a process</button>
+        <button type="button" class="btn btn--ghost" data-act="add">Add a process</button>
+        <span class="beam__hint mono">or tap any node</span>
+      </div>
+    </div>
+
+    <p class="caption" data-reveal>
+      Fault tolerance isn't a feature we add — it's how the BEAM works. It's why Elixir runs
+      telecoms, banks and the 14M-user platforms we build.
+    </p>
+  </div>
+</section>

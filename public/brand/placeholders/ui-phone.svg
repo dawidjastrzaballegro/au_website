@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1600" width="780" height="1600" role="img" aria-label="Placeholder for a mobile app screenshot">
+  <rect width="780" height="1600" fill="#0D0D0E"/>
+  <!-- status + header -->
+  <rect x="60" y="80" width="120" height="12" rx="6" fill="#2A2A2A"/>
+  <rect x="60" y="150" width="380" height="26" rx="13" fill="#3A3A3A"/>
+  <rect x="60" y="198" width="260" height="16" rx="8" fill="#232323"/>
+  <!-- hero card -->
+  <rect x="60" y="266" width="660" height="300" rx="20" fill="#141414" stroke="#232323"/>
+  <rect x="96" y="306" width="180" height="12" rx="6" fill="#2E2E2E"/>
+  <rect x="96" y="346" width="300" height="40" rx="10" fill="#D0FF6D" opacity=".85"/>
+  <rect x="96" y="418" width="560" height="10" rx="5" fill="#232323"/>
+  <rect x="96" y="446" width="460" height="10" rx="5" fill="#232323"/>
+  <rect x="96" y="496" width="220" height="40" rx="20" fill="#D0FF6D" opacity=".25"/>
+  <!-- list rows -->
+  <g>
+    <rect x="60" y="606" width="660" height="120" rx="16" fill="#121212" stroke="#1E1E1E"/>
+    <circle cx="120" cy="666" r="28" fill="#232323"/>
+    <rect x="170" y="644" width="300" height="14" rx="7" fill="#2A2A2A"/>
+    <rect x="170" y="674" width="200" height="12" rx="6" fill="#1E1E1E"/>
+
+    <rect x="60" y="746" width="660" height="120" rx="16" fill="#121212" stroke="#1E1E1E"/>
+    <circle cx="120" cy="806" r="28" fill="#232323"/>
+    <rect x="170" y="784" width="260" height="14" rx="7" fill="#2A2A2A"/>
+    <rect x="170" y="814" width="230" height="12" rx="6" fill="#1E1E1E"/>
+
+    <rect x="60" y="886" width="660" height="120" rx="16" fill="#121212" stroke="#1E1E1E"/>
+    <circle cx="120" cy="946" r="28" fill="#232323"/>
+    <rect x="170" y="924" width="320" height="14" rx="7" fill="#2A2A2A"/>
+    <rect x="170" y="954" width="180" height="12" rx="6" fill="#1E1E1E"/>
+
+    <rect x="60" y="1026" width="660" height="120" rx="16" fill="#121212" stroke="#1E1E1E"/>
+    <circle cx="120" cy="1086" r="28" fill="#232323"/>
+    <rect x="170" y="1064" width="280" height="14" rx="7" fill="#2A2A2A"/>
+    <rect x="170" y="1094" width="210" height="12" rx="6" fill="#1E1E1E"/>
+  </g>
+  <!-- bottom tab bar -->
+  <rect x="60" y="1400" width="660" height="110" rx="24" fill="#141414" stroke="#232323"/>
+  <g fill="#2A2A2A">
+    <circle cx="180" cy="1455" r="18"/><circle cx="390" cy="1455" r="18"/><circle cx="600" cy="1455" r="18"/>
+  </g>
+  <circle cx="180" cy="1455" r="18" fill="#D0FF6D" opacity=".8"/>
+  <!-- placeholder marker -->
+  <rect x="10" y="10" width="760" height="1580" rx="8" fill="none" stroke="#D0FF6D" stroke-opacity=".45" stroke-width="3" stroke-dasharray="14 12"/>
+  <text x="390" y="1240" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="28" letter-spacing="4" fill="#D0FF6D" fill-opacity=".8">PLACEHOLDER</text>
+</svg>
