@@ -90,9 +90,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
-  /* `clip`, never `hidden`: hidden on html/body creates a scroll container,
-     which detaches documentElement.scrollTop and silently kills Lenis +
-     ScrollTrigger. `clip` contains stray width without a scrolling box. */
+  /* `clip`, not `hidden`: `hidden` would turn the root into a scroll container.
+     `clip` contains stray horizontal overflow without a scrolling box. (The
+     temporary boot/drawer lock sets overflow:hidden inline, then clears it.) */
   overflow-x: clip;
 }
 
@@ -1496,8 +1496,8 @@ main { position: relative; z-index: 2; }
 .slider__track { cursor: grab; }
 .slider__track.is-dragging { cursor: grabbing; }
 .slider__track.is-dragging .slide { user-select: none; }
-/* mandatory snap would fight a free wheel/drag gesture, so it steps aside during one */
-.slider__track.is-dragging, .slider__track.is-freescroll { scroll-snap-type: none; }
+/* mandatory snap would fight a drag, so it steps aside for the duration of one */
+.slider__track.is-dragging { scroll-snap-type: none; }
 .slide {
   scroll-snap-align: start; flex: 0 0 clamp(18rem, 62%, 34rem);
   display: grid; align-content: start; gap: .9rem;

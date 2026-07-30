@@ -1,7 +1,7 @@
 /* ==========================================================================
    Appunite — choreography
-   Lenis inertial scroll, synced to GSAP ScrollTrigger, which drives the film's
-   single global progress and every copy / HUD beat.
+   Native scroll (no hijacking — see nativescroll.js) drives GSAP ScrollTrigger,
+   which in turn drives the film's single global progress and every copy beat.
 
    Robustness rule: the authored HTML is the truth. Entrance animations are
    registered only once the page can actually paint, because a hidden or
@@ -11,7 +11,7 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import { createScroller } from './nativescroll.js';
 import Film from './scene.js';
 import { initBeamDemo } from './beam.js';
 import { initWaitCalc } from './waitcalc.js';
@@ -116,19 +116,12 @@ Film.init(document.getElementById('film'), { ambient: !hasActs });
   }));
 })();
 
-/* ------------------------------------------------- Lenis smooth scroll */
-let lenis = null;
-if (!reduced) {
-  lenis = new Lenis({
-    lerp: 0.085,           // settles rather than glides
-    wheelMultiplier: 0.65, // each notch travels less — the sensitivity knob
-    touchMultiplier: 1.1,
-    smoothWheel: true,
-  });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
+/* --------------------------------------------------------------- scrolling
+   Native, not hijacked (see nativescroll.js / dontfuckwithscroll.com). The
+   wheel and touch are the browser's; `scroller` only adds programmatic scroll
+   and a scroll-event feed. ScrollTrigger already updates itself on the native
+   scroll event, so nothing needs to be pumped through a ticker here. */
+const scroller = createScroller({ smooth: !reduced });
 
 /* ------------------------------------------------ always open pages at the top
    Every page — navigated to OR refreshed — must start at the top, never mid-
@@ -137,8 +130,7 @@ if (!reduced) {
    Homepage top-pinning is handled in endBoot, behind the boot curtain. */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const toTop = () => {
-  window.scrollTo(0, 0);                       // pin the native offset...
-  if (lenis) lenis.scrollTo(0, { immediate: true });  // ...and Lenis's virtual one
+  window.scrollTo(0, 0);
   ScrollTrigger.update();
 };
 /* pageshow fires on first load AND on bfcache restore (back/forward), where the
@@ -198,8 +190,7 @@ if (dockProgress) {
     list.appendChild(li);
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      if (lenis) lenis.scrollTo(sec, { offset: -80 });
-      else sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      scroller.scrollTo(sec, { offset: -80 });
     });
     return { sec, li };
   });
@@ -326,7 +317,7 @@ if (boot) {
     window.__bootTrace = TRACE;
   };
 
-  if (lenis) lenis.stop();
+  scroller.stop();
 
   /* The readout only ever moves forward through the sequence. Promises resolve
      in whatever order the network and GPU decide; the label must not jump back. */
@@ -372,7 +363,7 @@ if (boot) {
   const settle = () => {
     mark('settle:before-hide');
     boot.dataset.done = '1';
-    if (lenis) lenis.start();
+    scroller.start();
     if (intro) intro.play();      // no-op if the wipe already started it
     Film.reveal();                // fallback: guarantee the burst fires (idempotent)
     mark('settle:after');
@@ -391,8 +382,7 @@ if (boot) {
     ScrollTrigger.refresh();
     /* The curtain must lift onto the very top of the page, so pin scroll to zero
        while it is still hidden — no visible jump. */
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    scroller.scrollTo(0, { immediate: true });
 
     mark('endBoot:before-intro-built');
     intro = buildIntro();   // start state applied while still covered
@@ -454,7 +444,7 @@ if (boot) {
     window.setTimeout(() => endBoot(true), Math.max(3800, MIN_MS + 2200));
     /* Second net, for the case the wipe itself stalls (tab backgrounded mid-
        animation). Without this the CSS fail-safe would hide the curtain while
-       lenis stayed stopped — an invisible scroll lock. */
+       the scroll lock stayed on — an invisible scroll lock. */
     window.setTimeout(() => { if (!boot.dataset.done) settle(); }, Math.max(4800, MIN_MS + 3200));
   }
 }
@@ -542,8 +532,7 @@ document.querySelectorAll('.csx__spine [data-spine]').forEach((item) => {
     onToggle: (self) => item.classList.toggle('is-active', self.isActive),
   });
   item.addEventListener('click', () => {
-    if (lenis) lenis.scrollTo(sec, { offset: -80 });
-    else sec.scrollIntoView({ behavior: 'smooth' });
+    scroller.scrollTo(sec, { offset: -80 });
   });
 });
 
@@ -560,12 +549,10 @@ whenPaintable(() => {
     modifiers: { x: (x) => `${parseFloat(x) % half()}px` },
   });
   // scroll velocity nudges the band, so the page feels mechanically linked
-  if (lenis) {
-    lenis.on('scroll', ({ velocity }) => {
-      const s = gsap.utils.clamp(0.4, 5, 1 + Math.abs(velocity) * 0.22);
-      gsap.to(tl, { timeScale: s, duration: 0.5, overwrite: true });
-    });
-  }
+  scroller.on('scroll', ({ velocity }) => {
+    const s = gsap.utils.clamp(0.4, 5, 1 + Math.abs(velocity) * 0.22);
+    gsap.to(tl, { timeScale: s, duration: 0.5, overwrite: true });
+  });
 });
 
 /* ------------------------------- cursor-tracked wash on the "what you get" */
@@ -681,7 +668,7 @@ if (burger && drawer) {
     drawer.hidden = !open;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (lenis) open ? lenis.stop() : lenis.start();
+    open ? scroller.stop() : scroller.start();
     if (open) {
       const first = drawer.querySelector('a');
       if (first) first.focus({ preventScroll: true });
@@ -778,7 +765,7 @@ if (form) {
 /* dev-only handles. __tune dials the film in against real type; __look jumps
    the film to a given act without waiting for the scroll. */
 if (import.meta.env && import.meta.env.DEV) {
-  window.__dbg = { gsap, ScrollTrigger, lenis, Film };
+  window.__dbg = { gsap, ScrollTrigger, scroller, Film };
   window.__tune = (o) => Film.tune(o);
   window.__look = (p) => { Film.p = Film.pSmooth = p; Film.frame(); return p; };
   window.__presets = {
@@ -830,40 +817,11 @@ function initSlider(slider) {
   window.addEventListener('resize', render);
   render();
 
-  /* ---- make the track scrollable by more than the arrows -------------------
-     Three gaps had to be closed:
-     1. Lenis swallows the vertical wheel for page scroll, and browsers never
-        scroll a horizontal container with a vertical wheel anyway — so a plain
-        mouse had no way in. Translate vertical wheel to horizontal, but only
-        while the track still has room that way; at either end the event is left
-        alone so the page keeps scrolling instead of feeling stuck.
-     2. No drag support at all. Pointer-drag is the expected carousel gesture.
-     3. Lenis also handles touch, so a swipe never reached the native scroller;
-        data-lenis-prevent-touch hands touch back to the browser. */
-  track.setAttribute('data-lenis-prevent-touch', '');
-
-  /* `scroll-snap-type: x mandatory` yanks any incremental scrollLeft back to the
-     nearest snap point, so free scrolling has to switch snapping off while it is
-     happening and let it re-engage (and settle on a slide) once the gesture ends. */
-  let snapTimer = 0;
-  const freeScroll = () => {
-    track.classList.add('is-freescroll');
-    window.clearTimeout(snapTimer);
-    snapTimer = window.setTimeout(() => track.classList.remove('is-freescroll'), 170);
-  };
-
-  track.addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return;                                  // pinch-zoom
-    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (!dx) return;
-    const max = maxScroll();
-    const atStart = track.scrollLeft <= 1 && dx < 0;
-    const atEnd = track.scrollLeft >= max - 1 && dx > 0;
-    if (atStart || atEnd) return;                           // let the page take over
-    e.preventDefault();
-    freeScroll();
-    track.scrollLeft = Math.max(0, Math.min(max, track.scrollLeft + dx));
-  }, { passive: false });
+  /* Beyond the arrows, the track is driven by gestures the browser already
+     owns: native horizontal trackpad swipe and native touch swipe both scroll
+     the overflow-x container on their own — no wheel interception, so the page
+     scroll is never touched (see dontfuckwithscroll.com). Pointer-drag is added
+     for plain-mouse users, since a mouse has no horizontal gesture. */
 
   /* pointer-drag (mouse/pen; touch keeps the native scroller) */
   let dragging = false, startX = 0, startLeft = 0, moved = 0;
