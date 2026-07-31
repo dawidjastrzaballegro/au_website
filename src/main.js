@@ -16,6 +16,9 @@ import Film from './scene.js';
 import { initBeamDemo } from './beam.js';
 import { initWaitCalc } from './waitcalc.js';
 import { initCursor, initMagnetic } from './interactions.js';
+import {
+  initDevtools, ENGINE_PARAMS, readLook, encodeLook, decodeLook,
+} from './devtools.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,15 +98,77 @@ Film.init(document.getElementById('film'), { ambient: !hasActs });
   });
 })();
 
-/* ------------------------------------------ background choreography switch */
+/* ------------------------- background choreography switch + engine panel
+   The switch flips choreographies; the gear opens the engine panel, which
+   exposes the very knobs we build with. Both write the current look into the
+   URL, so any state a visitor dials in is shareable — and any URL carrying
+   ?fx=… reproduces it on load. */
 (() => {
   const sw = document.getElementById('fxswitch');
   const canvas = document.getElementById('film');
   if (!sw || !Film.ready) { if (sw) sw.hidden = true; return; }
+
   const opts = [...sw.querySelectorAll('.fxswitch__opt')];
   const paint = (mode) => opts.forEach((o) =>
     o.setAttribute('aria-pressed', String(o.dataset.mode === mode)));
-  paint(Film.mode);
+
+  /* Capture the shipped look BEFORE any URL state is applied — this is the
+     baseline both `Reset` and the URL codec diff against. */
+  const defaults = readLook(Film);
+
+  const panel = document.getElementById('fxPanel');
+  const gear = document.getElementById('fxGear');
+  const rows = document.getElementById('fxPanelRows');
+  const inputs = new Map();
+
+  const syncUrl = () => {
+    const fx = encodeLook(readLook(Film), defaults);
+    const url = new URL(location.href);
+    if (fx) url.searchParams.set('fx', fx); else url.searchParams.delete('fx');
+    history.replaceState(null, '', url);      // replace, never push — no history spam
+  };
+
+  const paintFill = (input, spec) => {
+    const pct = ((+input.value - spec.min) / (spec.max - spec.min)) * 100;
+    input.style.setProperty('--fill', `${pct.toFixed(1)}%`);
+  };
+
+  /* Build the sliders from the shared spec so the panel can never disagree with
+     the console API or the URL codec. */
+  if (rows) {
+    ENGINE_PARAMS.forEach((spec) => {
+      const row = document.createElement('label');
+      row.className = 'fxrow';
+      const id = `fx-${spec.key}`;
+      row.innerHTML = `<span class="fxrow__label" id="${id}-l">${spec.label}</span>`
+        + `<span class="fxrow__val" data-val="${spec.key}"></span>`;
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.id = id;
+      input.min = spec.min; input.max = spec.max; input.step = spec.step;
+      input.setAttribute('aria-labelledby', `${id}-l`);
+      row.appendChild(input);
+      rows.appendChild(row);
+      inputs.set(spec.key, { input, spec, out: row.querySelector(`[data-val="${spec.key}"]`) });
+
+      input.addEventListener('input', () => {
+        Film.tune({ [spec.key]: +input.value });
+        refresh({ skipInputs: true });
+        syncUrl();
+      });
+    });
+  }
+
+  /** Pull every control back into line with the live scene. */
+  function refresh({ skipInputs = false } = {}) {
+    const look = readLook(Film);
+    paint(look.mode);
+    inputs.forEach(({ input, spec, out }, key) => {
+      if (!skipInputs) input.value = look[key];
+      paintFill(input, spec);
+      if (out) out.textContent = look[key].toFixed(2);
+    });
+  }
 
   opts.forEach((o) => o.addEventListener('click', () => {
     if (o.dataset.mode === Film.mode) return;
@@ -112,8 +177,58 @@ Film.init(document.getElementById('film'), { ambient: !hasActs });
        ticker can be throttled. The fade-in from a dimmed start masks the point
        cloud's jump between choreographies. */
     Film.setMode(o.dataset.mode);
+    refresh();
+    syncUrl();
     if (!reduced) gsap.fromTo(canvas, { opacity: 0.12 }, { opacity: 1, duration: 0.7, ease: 'power2.out' });
   }));
+
+  if (gear && panel) {
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      gear.setAttribute('aria-expanded', String(open));
+      gear.setAttribute('aria-label', open ? 'Close engine controls' : 'Open engine controls');
+      if (open) refresh();
+    };
+    gear.addEventListener('click', () => setOpen(panel.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); gear.focus(); }
+    });
+
+    panel.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-fx]');
+      if (!btn) return;
+      if (btn.dataset.fx === 'reset') {
+        Film.setMode(defaults.mode);
+        Film.tune(defaults);
+        refresh();
+        syncUrl();
+        return;
+      }
+      if (btn.dataset.fx === 'copy') {
+        syncUrl();
+        const label = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(location.href);
+          btn.textContent = 'Copied';
+        } catch {
+          btn.textContent = 'Copy failed';   // clipboard needs permission/https
+        }
+        btn.classList.add('is-done');
+        window.setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1600);
+      }
+    });
+  }
+
+  /* Apply ?fx=… from the URL, so a shared link reproduces the look. */
+  const incoming = decodeLook(new URLSearchParams(location.search).get('fx'));
+  if (incoming.mode && incoming.mode !== Film.mode) Film.setMode(incoming.mode);
+  const tunable = { ...incoming }; delete tunable.mode;
+  if (Object.keys(tunable).length) Film.tune(tunable);
+  refresh();
+
+  /* Ship the console API, wired to the same syncUrl so console edits are
+     shareable too. */
+  initDevtools(Film, { defaults, onShare: syncUrl });
 })();
 
 /* --------------------------------------------------------------- scrolling

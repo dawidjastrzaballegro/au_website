@@ -480,6 +480,16 @@ const Film = {
     this.uniforms.uGain.value = flow ? 1.34 : 1.38;
     this.after.enabled = flow;
     if (this.after.uniforms.damp) this.after.uniforms.damp.value = flow ? 0.8 : 0.82;
+
+    /* Re-apply anything the visitor tuned (panel or shared ?fx= URL) on top of
+       the mode's own look, so switching choreographies never silently discards it. */
+    const t = this._tuned;
+    if (t) {
+      if (t.size   !== undefined) { this._sizeBase = t.size; this.uniforms.uSize.value = t.size; }
+      if (t.bloom  !== undefined) { this._bloomBase = t.bloom; this.bloom.strength = t.bloom; }
+      if (t.gain   !== undefined) this.uniforms.uGain.value = t.gain;
+      if (t.radius !== undefined) this.bloom.radius = t.radius;
+    }
   },
 
   /** One integration step of the curl-noise flow field (flow mode only). */
@@ -548,16 +558,34 @@ const Film = {
    *   scrim  page-side scrim  (0 = film unveiled, 1 = shipped, 1.4 = heavier)
    */
   tune(o = {}) {
-    if (o.size   !== undefined) this.uniforms.uSize.value = o.size;
+    /* size and bloom must be written to their BASE values, not to the live
+       uniform: every frame recomputes `uSize` from `_sizeBase` (the core's
+       breathing) and `bloom.strength` from `_bloomBase` (the ignition flash),
+       so anything written straight to the live value is gone next frame. */
+    /* Remember what was tuned. applyModeLook() runs again when the ignition
+       entrance settles and on every mode switch, and it would otherwise wipe a
+       look that came from the panel or a shared ?fx= URL. */
+    this._tuned = this._tuned || {};
+    ['size', 'gain', 'bloom', 'radius'].forEach((k) => {
+      if (o[k] !== undefined) this._tuned[k] = o[k];
+    });
+
+    if (o.size   !== undefined) { this._sizeBase = o.size; this.uniforms.uSize.value = o.size; }
+    if (o.bloom  !== undefined) { this._bloomBase = o.bloom; this.bloom.strength = o.bloom; }
     if (o.gain   !== undefined) this.uniforms.uGain.value = o.gain;
-    if (o.bloom  !== undefined) this.bloom.strength = o.bloom;
     if (o.thresh !== undefined) this.bloom.threshold = o.thresh;
     if (o.radius !== undefined) this.bloom.radius = o.radius;
     if (o.scrim  !== undefined) document.documentElement.style.setProperty('--scrim', o.scrim);
     if (this.reduced) this.frame();
+    return this.look();
+  },
+
+  /** The tunable baseline — the values `tune()` writes and the panel reads back.
+      Deliberately not the live uniforms, which carry per-frame animation. */
+  look() {
     return {
-      size: this.uniforms.uSize.value, gain: this.uniforms.uGain.value,
-      bloom: this.bloom.strength, thresh: this.bloom.threshold, radius: this.bloom.radius,
+      size: this._sizeBase, gain: this.uniforms.uGain.value,
+      bloom: this._bloomBase, thresh: this.bloom.threshold, radius: this.bloom.radius,
     };
   },
 
