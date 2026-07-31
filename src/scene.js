@@ -340,7 +340,7 @@ const Film = {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     // strength, radius, threshold. Threshold 0.58 is the whole trick: lime is
     // luminous enough to bloom, the greys sit under it and stay dim.
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.52, 0.48, 0.58);
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.68, 0.55, 0.58);
     this.composer.addPass(this.bloom);
     // afterimage = light trails; only switched on in flow mode for streaking currents
     this.after = new AfterimagePass(0.86);
@@ -470,12 +470,14 @@ const Film = {
       // 'field' routes to nothing: just the resting dots-and-lines act, held.
     };
     const flow = m === 'flow';
-    this._bloomBase = flow ? 0.64 : 0.52;
+    /* Flow is the densest choreography, so it gets a slightly lower gain than the
+       structured modes — at parity its cloud drowns the hero lede. */
+    this._bloomBase = flow ? 0.72 : 0.68;
     this.bloom.strength = this._bloomBase;
-    this.bloom.radius = flow ? 0.54 : 0.48;
-    this._sizeBase = flow ? 1.45 : 1.3;
+    this.bloom.radius = flow ? 0.58 : 0.55;
+    this._sizeBase = flow ? 1.52 : 1.5;
     this.uniforms.uSize.value = this._sizeBase;
-    this.uniforms.uGain.value = flow ? 1.25 : 1.15;
+    this.uniforms.uGain.value = flow ? 1.34 : 1.38;
     this.after.enabled = flow;
     if (this.after.uniforms.damp) this.after.uniforms.damp.value = flow ? 0.8 : 0.82;
   },
@@ -666,9 +668,12 @@ const Film = {
        opening on the dimmest frame of the whole page. */
     /* Ambient holds a fixed, moderate ignition: some processes lit, no migration
        arc to tell, because that story belongs to the homepage. */
+    /* The floor is the strongest visibility knob on the whole film: below the
+       bloom threshold a point is grey and cannot glow at all, so raising the
+       floor is what actually makes the first viewport read as alive. */
     this.uniforms.uIgnite.value = (this.ambient
-      ? 0.52
-      : 0.32 + win(p, W.ignite[0], W.ignite[1]) * 0.9) + flash * 0.55;
+      ? 0.66
+      : 0.50 + win(p, W.ignite[0], W.ignite[1]) * 0.8) + flash * 0.55;
     // the burst blooms hot then falls back to the mode's baseline
     this.bloom.strength = this._bloomBase + flash * 1.0;
     /* the mesh act breathes — throughput, not decoration */
