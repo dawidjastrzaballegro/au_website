@@ -636,20 +636,21 @@ main { position: relative; z-index: 2; }
   html.has-cursor body textarea,
   html.has-cursor body [contenteditable="true"] { cursor: text; }
 }
-.cursor-dot, .cursor-ring {
+/* One element only. The trailing ring is gone: a follower that lags the pointer
+   is the most-criticised custom-cursor pattern, and it cost this module its only
+   rAF loop. The dot itself carries the hover affordance by growing in place. */
+.cursor-dot {
   position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
-  border-radius: 50%; will-change: transform;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--lime);
+  will-change: transform;
+  transition: width .18s var(--ease), height .18s var(--ease),
+              box-shadow .18s var(--ease), opacity .18s var(--ease);
 }
-.cursor-dot { width: 6px; height: 6px; background: var(--lime); }
-.cursor-ring {
-  width: 32px; height: 32px; border: 1.5px solid rgba(208, 255, 109, .65);
-  transition: width .25s var(--ease), height .25s var(--ease),
-              background-color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+.cursor-dot.is-hot {
+  width: 15px; height: 15px;
+  box-shadow: 0 0 0 1px rgba(208, 255, 109, .45), 0 0 14px rgba(208, 255, 109, .35);
 }
-.cursor-ring.is-hot {
-  width: 52px; height: 52px; background: rgba(208, 255, 109, .09); border-color: var(--lime);
-}
-.cursor-dot.cursor-hide, .cursor-ring.cursor-hide { opacity: 0; }
+.cursor-dot.cursor-hide { opacity: 0; }
 
 /* magnetic elements ease back to rest; the follow itself stays snappy */
 .is-magnetic { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }

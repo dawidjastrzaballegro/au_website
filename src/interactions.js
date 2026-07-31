@@ -1,11 +1,15 @@
 /* ==========================================================================
    Appunite — pointer craft
-   Custom cursor (a precise lime dot + a trailing ring that reacts to hover) and
-   magnetic buttons. Both are mouse-only affordances: disabled under
-   prefers-reduced-motion and on touch/coarse pointers, where the native cursor
-   and plain taps are what people expect. The dot tracks on pointermove (no rAF
-   dependency); only the ring's easing uses the loop, so precision never relies
-   on a throttled ticker.
+   A precise lime dot in place of the system cursor, plus magnetic buttons. Both
+   are mouse-only affordances: disabled under prefers-reduced-motion and on
+   touch/coarse pointers, where the native cursor and plain taps are expected.
+
+   There used to be a second element — a ring that eased along behind the dot.
+   It is gone on purpose. A follower that lags the pointer is the single most
+   criticised custom-cursor pattern: it breaks the pointer precision people rely
+   on for aiming, and it does nothing at all on touch. Removing it also removed
+   this module's only requestAnimationFrame loop, so the cursor is now purely
+   event-driven and cannot desync when a tab throttles rAF.
    ========================================================================== */
 
 const FINE = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -15,25 +19,18 @@ export function initCursor() {
   if (reduced() || !FINE()) return;
 
   const dot = document.createElement('div');
-  const ring = document.createElement('div');
   dot.className = 'cursor-dot';
-  ring.className = 'cursor-ring';
-  document.body.append(dot, ring);
+  document.body.append(dot);
   document.documentElement.classList.add('has-cursor');
 
-  let x = window.innerWidth / 2, y = window.innerHeight / 2, rx = x, ry = y;
-  const place = (el, px, py) => { el.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`; };
-  place(dot, x, y); place(ring, x, y);
+  const place = (px, py) => {
+    dot.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`;
+  };
+  place(window.innerWidth / 2, window.innerHeight / 2);
 
   window.addEventListener('pointermove', (e) => {
-    x = e.clientX; y = e.clientY;
-    place(dot, x, y);            // the dot is exact — event-driven, always in sync
+    place(e.clientX, e.clientY);   // exact, event-driven, always in sync
   }, { passive: true });
-
-  // the ring lags with easing; if the ticker is throttled it simply snaps, which
-  // is acceptable for a decorative follower
-  const loop = () => { rx += (x - rx) * 0.2; ry += (y - ry) * 0.2; place(ring, rx, ry); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
 
   const HOT = 'a,button,[role="link"],[data-magnet],.fxswitch__opt,label.check,'
             + 'input[type="range"],input[type="checkbox"],input[type="radio"],'
@@ -47,13 +44,14 @@ export function initCursor() {
     const t = e.target;
     const overText = t.closest && t.closest(TEXT);
     dot.classList.toggle('cursor-hide', !!overText);
-    ring.classList.toggle('cursor-hide', !!overText);
-    ring.classList.toggle('is-hot', !overText && !!(t.closest && t.closest(HOT)));
+    // the dot itself grows over anything clickable — the affordance the ring used
+    // to carry, without a follower that lags the pointer
+    dot.classList.toggle('is-hot', !overText && !!(t.closest && t.closest(HOT)));
   }, { passive: true });
 
   // don't leave a stranded cursor if the pointer leaves the window
-  document.addEventListener('mouseleave', () => { dot.classList.add('cursor-hide'); ring.classList.add('cursor-hide'); });
-  document.addEventListener('mouseenter', () => { dot.classList.remove('cursor-hide'); ring.classList.remove('cursor-hide'); });
+  document.addEventListener('mouseleave', () => dot.classList.add('cursor-hide'));
+  document.addEventListener('mouseenter', () => dot.classList.remove('cursor-hide'));
 }
 
 export function initMagnetic() {
