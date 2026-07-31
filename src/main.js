@@ -16,9 +16,8 @@ import Film from './scene.js';
 import { initBeamDemo } from './beam.js';
 import { initWaitCalc } from './waitcalc.js';
 import { initCursor, initMagnetic } from './interactions.js';
-import {
-  initDevtools, ENGINE_PARAMS, readLook, encodeLook, decodeLook,
-} from './devtools.js';
+import { initDevtools, readLook, encodeLook, decodeLook } from './devtools.js';
+import { createEnginePanel } from './enginepanel.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -168,11 +167,6 @@ const supportsCrossDocVT = (() => {
      baseline both `Reset` and the URL codec diff against. */
   const defaults = readLook(Film);
 
-  const panel = document.getElementById('fxPanel');
-  const gear = document.getElementById('fxGear');
-  const rows = document.getElementById('fxPanelRows');
-  const inputs = new Map();
-
   const syncUrl = () => {
     const fx = encodeLook(readLook(Film), defaults);
     const url = new URL(location.href);
@@ -180,47 +174,13 @@ const supportsCrossDocVT = (() => {
     history.replaceState(null, '', url);      // replace, never push — no history spam
   };
 
-  const paintFill = (input, spec) => {
-    const pct = ((+input.value - spec.min) / (spec.max - spec.min)) * 100;
-    input.style.setProperty('--fill', `${pct.toFixed(1)}%`);
-  };
-
-  /* Build the sliders from the shared spec so the panel can never disagree with
-     the console API or the URL codec. */
-  if (rows) {
-    ENGINE_PARAMS.forEach((spec) => {
-      const row = document.createElement('label');
-      row.className = 'fxrow';
-      const id = `fx-${spec.key}`;
-      row.innerHTML = `<span class="fxrow__label" id="${id}-l">${spec.label}</span>`
-        + `<span class="fxrow__val" data-val="${spec.key}"></span>`;
-      const input = document.createElement('input');
-      input.type = 'range';
-      input.id = id;
-      input.min = spec.min; input.max = spec.max; input.step = spec.step;
-      input.setAttribute('aria-labelledby', `${id}-l`);
-      row.appendChild(input);
-      rows.appendChild(row);
-      inputs.set(spec.key, { input, spec, out: row.querySelector(`[data-val="${spec.key}"]`) });
-
-      input.addEventListener('input', () => {
-        Film.tune({ [spec.key]: +input.value });
-        refresh({ skipInputs: true });
-        syncUrl();
-      });
-    });
-  }
-
-  /** Pull every control back into line with the live scene. */
-  function refresh({ skipInputs = false } = {}) {
-    const look = readLook(Film);
-    paint(look.mode);
-    inputs.forEach(({ input, spec, out }, key) => {
-      if (!skipInputs) input.value = look[key];
-      paintFill(input, spec);
-      if (out) out.textContent = look[key].toFixed(2);
-    });
-  }
+  /* The panel lives in its own module now (see enginepanel.js) and is summoned
+     rather than always present — no permanent gear on a marketing page. */
+  const panel = createEnginePanel({
+    Film,
+    defaults,
+    onChange: () => { paint(Film.mode); syncUrl(); },
+  });
 
   opts.forEach((o) => o.addEventListener('click', () => {
     if (o.dataset.mode === Film.mode) return;
@@ -229,58 +189,37 @@ const supportsCrossDocVT = (() => {
        ticker can be throttled. The fade-in from a dimmed start masks the point
        cloud's jump between choreographies. */
     Film.setMode(o.dataset.mode);
-    refresh();
+    panel.refresh();
     syncUrl();
     if (!reduced) gsap.fromTo(canvas, { opacity: 0.12 }, { opacity: 1, duration: 0.7, ease: 'power2.out' });
   }));
 
-  if (gear && panel) {
-    const setOpen = (open) => {
-      panel.hidden = !open;
-      gear.setAttribute('aria-expanded', String(open));
-      gear.setAttribute('aria-label', open ? 'Close engine controls' : 'Open engine controls');
-      if (open) refresh();
-    };
-    gear.addEventListener('click', () => setOpen(panel.hidden));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); gear.focus(); }
-    });
-
-    panel.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-fx]');
-      if (!btn) return;
-      if (btn.dataset.fx === 'reset') {
-        Film.setMode(defaults.mode);
-        Film.tune(defaults);
-        refresh();
-        syncUrl();
-        return;
-      }
-      if (btn.dataset.fx === 'copy') {
-        syncUrl();
-        const label = btn.textContent;
-        try {
-          await navigator.clipboard.writeText(location.href);
-          btn.textContent = 'Copied';
-        } catch {
-          btn.textContent = 'Copy failed';   // clipboard needs permission/https
-        }
-        btn.classList.add('is-done');
-        window.setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 1600);
-      }
-    });
-  }
+  /* Shift+E reaches the panel from any page, for anyone who goes looking.
+     Ignored while typing, so it never eats a keystroke in the contact form. */
+  document.addEventListener('keydown', (e) => {
+    if (!e.shiftKey || e.key !== 'E' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    panel.toggle();
+  });
 
   /* Apply ?fx=… from the URL, so a shared link reproduces the look. */
   const incoming = decodeLook(new URLSearchParams(location.search).get('fx'));
   if (incoming.mode && incoming.mode !== Film.mode) Film.setMode(incoming.mode);
   const tunable = { ...incoming }; delete tunable.mode;
   if (Object.keys(tunable).length) Film.tune(tunable);
-  refresh();
+  paint(Film.mode);
+  panel.refresh();
 
   /* Ship the console API, wired to the same syncUrl so console edits are
-     shareable too. */
-  initDevtools(Film, { defaults, onShare: syncUrl });
+     shareable too, and give it a handle on the panel. */
+  const api = initDevtools(Film, { defaults, onShare: syncUrl });
+  if (api) {
+    api.panel = () => {
+      panel.open();
+      return 'engine panel opened — Esc to close, or Shift+E to toggle';
+    };
+  }
 })();
 
 /* --------------------------------------------------------------- scrolling

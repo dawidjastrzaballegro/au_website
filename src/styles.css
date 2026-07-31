@@ -193,30 +193,24 @@ main { position: relative; z-index: 2; }
 .fxswitch__opt[aria-pressed="true"] { background: var(--lime); color: var(--k); }
 .fxswitch__opt:not([aria-pressed="true"]):hover { color: var(--w); }
 
-/* gear that opens the engine panel */
-.fxswitch__gear {
-  flex: none; display: grid; place-items: center; cursor: pointer;
-  width: 1.9rem; height: 1.9rem; border-radius: 999px;
-  background: transparent; border: 1px solid var(--g800); color: var(--g400);
-  transition: color .3s var(--ease), border-color .3s var(--ease);
-}
-.fxswitch__gear svg { width: 15px; height: 15px; fill: currentColor; }
-.fxswitch__gear:hover { color: var(--lime); border-color: var(--lime); }
-.fxswitch__gear[aria-expanded="true"] { color: var(--lime); border-color: var(--lime); }
-
 /* ---------------------------------------------------- engine panel (on-page)
    The same knobs we build with, exposed to visitors. Anchored above the switch,
    which itself sits above the dock — see --dock-h for that stack. */
+/* Summoned with Shift+E or Appunite.panel(); not in the DOM until then. */
 .fxpanel {
+  padding: .9rem 1rem 1rem; border-radius: 14px;
+  background: rgba(10, 10, 11, .93);
+  border: 1px solid var(--g800);
+}
+.fxpanel--floating {
   position: fixed; left: clamp(1rem, 2vw, 1.5rem);
   bottom: calc(var(--dock-bottom) + var(--dock-h) + 3.9rem);
   z-index: 46; width: min(20rem, calc(100vw - 2rem));
-  padding: .9rem 1rem 1rem; border-radius: 14px;
-  background: rgba(10, 10, 11, .93);
   backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid var(--g800);
   box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+  display: none;
 }
+.fxpanel--floating.is-open { display: block; }
 .fxpanel__head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .7rem; }
 .fxpanel__title { margin: 0; color: var(--lime); font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; }
 .fxpanel__hint { margin: 0; color: var(--g600); font-size: .58rem; letter-spacing: .06em; }
