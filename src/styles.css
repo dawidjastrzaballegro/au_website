@@ -582,6 +582,36 @@ main { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) { animation: vtOut .22s var(--ease) both; }
   ::view-transition-new(root) { animation: vtIn .3s var(--ease) both; }
+
+  /* ---- persistent chrome ------------------------------------------------
+     Naming an element lifts it out of the page snapshot and transitions it on
+     its own. These five are byte-identical on every page (they come from the
+     same partials), so holding them at full opacity through the transition
+     makes them read as genuinely persistent furniture rather than something
+     that fades out and back in. Names must be unique per document — each of
+     these is a single instance, which is why they can be static names.
+
+     The dock is deliberately NOT named: its width depends on how many sections
+     a page has, and a snapshot stretched to a new width warps the text inside. */
+  #nav      { view-transition-name: site-nav; }
+  #film     { view-transition-name: site-film; }
+  .grain    { view-transition-name: site-scrim; }
+  #fxswitch { view-transition-name: site-fx; }
+  .foot     { view-transition-name: site-foot; }
+
+  ::view-transition-old(site-nav),   ::view-transition-new(site-nav),
+  ::view-transition-old(site-film),  ::view-transition-new(site-film),
+  ::view-transition-old(site-scrim), ::view-transition-new(site-scrim),
+  ::view-transition-old(site-fx),    ::view-transition-new(site-fx),
+  ::view-transition-old(site-foot),  ::view-transition-new(site-foot) {
+    animation: none; mix-blend-mode: normal;
+  }
+
+  /* ---- morphing title ---------------------------------------------------
+     The destination side. main.js stamps the same name onto whichever list
+     entry was clicked, so the title flies from the list into its position on
+     the article / case-study page instead of both merely crossfading. */
+  .article__title { view-transition-name: page-title; }
 }
 @keyframes vtOut { to { opacity: 0; } }
 @keyframes vtIn  { from { opacity: 0; } }

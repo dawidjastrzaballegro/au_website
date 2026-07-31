@@ -115,6 +115,41 @@ const supportsCrossDocVT = (() => {
   });
 })();
 
+/* --------------------------------------------- morphing title on navigation
+   The destination page names its <h1> `page-title` in CSS. Here we stamp the
+   same name onto whichever list entry was actually clicked, so the browser
+   pairs the two and flies the title into place instead of crossfading both.
+
+   Why on click rather than in CSS: a view-transition-name must be unique per
+   document, and a listing has a dozen candidate titles — only the clicked one
+   may carry it. Deliberately does NOT preventDefault: a scripted navigation
+   would skip the view transition entirely, which is the whole point here. */
+(() => {
+  if (reduced || !supportsCrossDocVT) return;
+
+  /* list-entry title selectors, paired with the routes that render an
+     .article__title on the other side */
+  const TITLE_IN = '.cases__name, .posts__title, .worklist__name';
+  const DESTINATIONS = ['/results/case-study', '/blog/article'];
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+
+    let url; try { url = new URL(a.href, location.href); } catch { return; }
+    if (url.origin !== location.origin) return;
+    if (!DESTINATIONS.includes(url.pathname.replace(/\/$/, ''))) return;
+
+    const title = a.querySelector(TITLE_IN);
+    if (!title) return;
+    title.style.viewTransitionName = 'page-title';
+    /* If the navigation never happens (blocked, cancelled), drop the name again
+       so the page is not left with a stray unique name. */
+    window.setTimeout(() => { title.style.viewTransitionName = ''; }, 3000);
+  }, true);
+})();
+
 /* ------------------------- background choreography switch + engine panel
    The switch flips choreographies; the gear opens the engine panel, which
    exposes the very knobs we build with. Both write the current look into the
