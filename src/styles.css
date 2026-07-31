@@ -569,7 +569,24 @@ main { position: relative; z-index: 2; }
   .dock__list a, .dock__cta, .dock__mark { transition: none; }
 }
 
-/* ------------------------------------------------ cinematic page transitions */
+/* ---------------------------------------------- native page transitions (VT)
+   The cross-document opt-in. Both the outgoing and the incoming page need this
+   rule, which is automatic here because every page loads this one stylesheet.
+   Where it is honoured, main.js switches its own veil off entirely.
+
+   Kept deliberately short: snapshots are non-interactive images while the
+   transition runs, so a long one is a dead zone. Under reduced motion the UA
+   supplies a plain crossfade and our keyframes stay out of the way. */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vtOut .22s var(--ease) both; }
+  ::view-transition-new(root) { animation: vtIn .3s var(--ease) both; }
+}
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn  { from { opacity: 0; } }
+
+/* --------------------------- cinematic page transitions (fallback for no-VT) */
 .pageveil {
   position: fixed; inset: 0; z-index: 300;
   background: var(--k); opacity: 0; display: none; pointer-events: none;
@@ -753,31 +770,41 @@ main { position: relative; z-index: 2; }
 }
 
 /* H2 article */
+/* `balance` on headings evens the rag and kills orphans, replacing the manual
+   &nbsp;/<br> hacks that screen readers read as breaks. `pretty` does the same job
+   for running copy. Both no-op where unsupported, so there is nothing to gate —
+   note WebKit evaluates the whole paragraph for `pretty` while Chromium only
+   fixes the last few lines, so Safari simply gets the better rag. */
 .h-article {
   font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls);
   font-weight: 500; color: var(--w); margin: 0 0 1.25rem; max-width: 32ch;
+  text-wrap: balance;
 }
 
 /* H3 small title */
 .h-small {
   font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-ls);
   font-weight: 500; color: var(--w); margin: 0;
+  text-wrap: balance;
 }
 
 /* P1 big */
 .lede {
   font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
   color: var(--g300); max-width: 46ch; margin: 0 0 2.5rem;
+  text-wrap: pretty;
 }
 /* P2 normal */
 .body {
   font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
   max-width: 68ch; color: var(--g400); margin: 0;
+  text-wrap: pretty;
 }
 /* P3 small */
 .caption {
   font-size: var(--t-p3); line-height: var(--t-p3-lh); letter-spacing: var(--t-p3-ls);
   color: var(--g500); margin: 0;
+  text-wrap: pretty;
 }
 
 /* headline word split */
@@ -1217,10 +1244,14 @@ main { position: relative; z-index: 2; }
 .article__lead {
   font-size: var(--t-p1); line-height: var(--t-p1-lh); letter-spacing: var(--t-p1-ls);
   color: var(--g300); max-width: 60ch; margin: clamp(2rem, 4vw, 3rem) 0 0;
+  text-wrap: pretty;
 }
 /* body prose, for when the CMS fills it in */
 .article__body { max-width: 68ch; margin-top: 2rem; display: grid; gap: 1.5rem; }
-.article__body p { margin: 0; color: var(--g300); font-size: var(--t-p1); line-height: var(--t-p1-lh); }
+.article__body p {
+  margin: 0; color: var(--g300); font-size: var(--t-p1); line-height: var(--t-p1-lh);
+  text-wrap: pretty;
+}
 .article__body h2 { margin: 1.5rem 0 0; font-weight: 500; color: var(--w); font-size: var(--t-h2a); line-height: var(--t-h2a-lh); letter-spacing: var(--t-h2a-ls); }
 .article__cta {
   display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
@@ -1642,6 +1673,7 @@ main { position: relative; z-index: 2; }
 .prose p {
   margin: 0; color: var(--g400);
   font-size: var(--t-p2); line-height: var(--t-p2-lh); letter-spacing: var(--t-p2-ls);
+  text-wrap: pretty;
 }
 /* the line that carries the argument. Emphasis by scale and colour — no rule,
    no tint block, nothing bolted to its side. */

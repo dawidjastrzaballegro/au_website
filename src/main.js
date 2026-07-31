@@ -45,12 +45,29 @@ const hasActs = document.querySelectorAll('[data-act]').length > 0;
 Film.init(document.getElementById('film'), { ambient: !hasActs });
 
 /* ------------------------------------------------ cinematic page transitions
-   Internal navigations do a gentle, quick crossfade to black before the hard
-   load, and the destination fades the same veil back out on arrival — so moving
-   between pages reads as one soft move instead of a white flash. A sessionStorage
-   flag carries the "arrived via transition" intent across the real navigation. */
+   Two tiers, and the order matters.
+
+   Where the browser understands `@view-transition` (see styles.css), navigation
+   transitions are the platform's job: zero JS, compositor-driven, and they morph
+   rather than merely crossfade. Crucially this only works for *ordinary*
+   navigations — a `location.href` assignment skips view transitions entirely, so
+   the hand-rolled veil below would silently disable the better mechanism. Hence
+   the support check gates the whole JS path off.
+
+   Everywhere else the veil stays: a gentle dip to black before the hard load,
+   lifted on arrival, carried across the navigation by a sessionStorage flag. */
+const supportsCrossDocVT = (() => {
+  try {
+    // The at-rule IS the cross-document opt-in, so parsing it is the honest test:
+    // insertRule throws on an unknown at-rule. (`startViewTransition` would be a
+    // false positive — Chrome had it for 15 versions before cross-document.)
+    new CSSStyleSheet().insertRule('@view-transition { navigation: auto; }');
+    return true;
+  } catch { return false; }
+})();
+
 (() => {
-  if (reduced) return;
+  if (reduced || supportsCrossDocVT) return;
   const veil = document.createElement('div');
   veil.className = 'pageveil';
   veil.id = 'pageveil';
